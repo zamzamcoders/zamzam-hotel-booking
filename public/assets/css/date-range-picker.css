@@ -1,0 +1,638 @@
+.daterangepicker {
+  position: absolute;
+  color: var(--zamhb-text-color, #1e293b);
+  background: var(--zamhb-card-bg, #ffffff);
+  border-radius: 20px;
+  border: 1px solid var(--zamhb-border-color, #e2e8f0);
+  width: auto !important;
+  max-width: 90vw;
+  padding: 0;
+  margin-top: 8px;
+  top: 100px;
+  left: 20px;
+  z-index: 3001;
+  display: none;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), 0 2px 0 rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+.daterangepicker.show-calendar {
+  display: block;
+}
+
+.daterangepicker:before, .daterangepicker:after {
+  display: none;
+}
+
+.daterangepicker.opensleft, .daterangepicker.openscenter, .daterangepicker.opensright,
+.daterangepicker.drop-up {
+  margin-top: 12px;
+}
+
+.daterangepicker.drop-up {
+  margin-bottom: 8px;
+}
+
+.daterangepicker .calendar-table th, .daterangepicker .calendar-table td {
+  white-space: nowrap;
+  text-align: center;
+  vertical-align: middle;
+  min-width: 40px;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.daterangepicker .calendar-table {
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+}
+
+.daterangepicker .calendar-table table {
+  width: 100%;
+  margin: 0;
+  border-spacing: 4px;
+  border-collapse: separate;
+}
+
+.daterangepicker td.available:hover, .daterangepicker th.available:hover {
+  background-color: var(--zamhb-primary-bg, #eff6ff);
+  border-color: var(--zamhb-primary-border, #bfdbfe);
+  color: var(--zamhb-primary-color, #2563eb);
+}
+
+.daterangepicker td.week, .daterangepicker th.week {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--zamhb-text-muted, #94a3b8);
+  cursor: default;
+}
+
+.daterangepicker td.off, .daterangepicker td.off.in-range, .daterangepicker td.off.start-date, .daterangepicker td.off.end-date {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--zamhb-text-muted, #cbd5e1);
+}
+
+.daterangepicker td.in-range {
+  background: linear-gradient(135deg, var(--zamhb-primary-bg, #ecfdf5), var(--zamhb-primary-bg-light, #d1fae5));
+  border-color: transparent;
+  color: var(--zamhb-primary-color, #059669);
+  border-radius: 0;
+  font-weight: 600;
+}
+
+.daterangepicker td.start-date {
+  border-radius: 10px 0 0 10px;
+  background: var(--zamhb-primary-color, #2563eb);
+  color: #fff;
+  border-color: var(--zamhb-primary-color, #2563eb);
+}
+
+.daterangepicker td.end-date {
+  border-radius: 0 10px 10px 0;
+  background: var(--zamhb-primary-color, #2563eb);
+  color: #fff;
+  border-color: var(--zamhb-primary-color, #2563eb);
+}
+
+.daterangepicker td.start-date.end-date {
+  border-radius: 10px;
+  background: var(--zamhb-primary-color, #2563eb);
+  color: #fff;
+}
+
+.daterangepicker td.active, .daterangepicker td.active:hover {
+  background: var(--zamhb-primary-color, #2563eb);
+  border-color: var(--zamhb-primary-color, #2563eb);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.daterangepicker th.month {
+  width: auto;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--zamhb-heading-color, #1e293b);
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+}
+
+.daterangepicker td.disabled, .daterangepicker option.disabled {
+  color: var(--zamhb-text-muted, #cbd5e1);
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.daterangepicker select.monthselect, .daterangepicker select.yearselect {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 10px;
+  height: auto;
+  margin: 0;
+  cursor: pointer;
+  border: 1px solid var(--zamhb-border-color, #e2e8f0);
+  border-radius: 8px;
+  background: var(--zamhb-input-bg, #f8fafc);
+  color: var(--zamhb-text-color, #1e293b);
+  transition: all 0.15s ease;
+}
+
+.daterangepicker select.monthselect:focus,
+.daterangepicker select.yearselect:focus {
+  outline: 2px solid var(--zamhb-primary-color, #2563eb);
+  outline-offset: 2px;
+  border-color: var(--zamhb-primary-color, #2563eb);
+}
+
+.daterangepicker select.monthselect {
+  margin-right: 8px;
+  width: 56%;
+}
+
+.daterangepicker select.yearselect {
+  width: 40%;
+}
+
+.daterangepicker select.hourselect, .daterangepicker select.minuteselect, .daterangepicker select.secondselect, .daterangepicker select.ampmselect {
+  width: 60px;
+  margin: 0 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--zamhb-border-color, #e2e8f0);
+  border-radius: 8px;
+  background: var(--zamhb-input-bg, #f8fafc);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--zamhb-text-color, #1e293b);
+}
+
+.daterangepicker .calendar-time {
+  text-align: center;
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--zamhb-border-color-light, #f1f5f9);
+}
+
+.daterangepicker .calendar-time select.disabled {
+  color: var(--zamhb-text-muted, #cbd5e1);
+  cursor: not-allowed;
+}
+
+.daterangepicker .drp-buttons {
+  clear: both;
+  text-align: right;
+  padding: 16px 20px;
+  border-top: 1px solid var(--zamhb-border-color-light, #f1f5f9);
+  display: none;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.daterangepicker .drp-selected {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--zamhb-text-color, #1e293b);
+  padding-right: 8px;
+  align-self: center;
+}
+
+.daterangepicker .drp-buttons .btn {
+  margin-left: 0;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--zamhb-border-color, #e2e8f0);
+  background: var(--zamhb-input-bg, #f8fafc);
+  color: var(--zamhb-text-color, #1e293b);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.daterangepicker .drp-buttons .btn.applyBtn {
+  background: var(--zamhb-primary-color, #2563eb);
+  border-color: var(--zamhb-primary-color, #2563eb);
+  color: #fff;
+}
+
+.daterangepicker .drp-buttons .btn.applyBtn:hover {
+  background: var(--zamhb-primary-hover, #1d4ed8);
+  border-color: var(--zamhb-primary-hover, #1d4ed8);
+}
+
+.daterangepicker .drp-buttons .btn.cancelBtn:hover {
+  background: var(--zamhb-input-hover, #e2e8f0);
+  border-color: var(--zamhb-border-color, #e2e8f0);
+}
+
+.daterangepicker.show-ranges.single.rtl .drp-calendar.left {
+  border-right: 1px solid var(--zamhb-border-color-light, #f1f5f9);
+}
+
+.daterangepicker.show-ranges.single.ltr .drp-calendar.left {
+  border-left: 1px solid var(--zamhb-border-color-light, #f1f5f9);
+}
+
+.daterangepicker.show-ranges.rtl .drp-calendar.right {
+  border-right: 1px solid var(--zamhb-border-color-light, #f1f5f9);
+}
+
+.daterangepicker.show-ranges.ltr .drp-calendar.left {
+  border-left: 1px solid var(--zamhb-border-color-light, #f1f5f9);
+}
+
+.daterangepicker .ranges {
+  float: none;
+  text-align: left;
+  margin: 0;
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--zamhb-border-color-light, #f1f5f9);
+}
+
+.daterangepicker.show-calendar .ranges {
+  margin-top: 0;
+}
+
+.daterangepicker .ranges ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.daterangepicker .ranges li {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  color: var(--zamhb-text-color, #1e293b);
+  background: var(--zamhb-input-bg, #f8fafc);
+  border: 1px solid var(--zamhb-border-color, #e2e8f0);
+  transition: all 0.15s ease;
+}
+
+.daterangepicker .ranges li:hover {
+  background: var(--zamhb-primary-bg, #eff6ff);
+  border-color: var(--zamhb-primary-border, #bfdbfe);
+  color: var(--zamhb-primary-color, #2563eb);
+}
+
+.daterangepicker .ranges li.active {
+  background: var(--zamhb-primary-color, #2563eb);
+  border-color: var(--zamhb-primary-color, #2563eb);
+  color: #fff;
+}
+
+/*  Larger Screen Styling */
+@media (min-width: 564px) {
+  .daterangepicker {
+    width: auto !important;
+  }
+
+  .daterangepicker .drp-calendar {
+    float: left;
+  }
+
+  .daterangepicker .drp-calendar.right {
+    margin-left: 0 !important;
+    float: left !important;
+    clear: none !important;
+  }
+
+  .daterangepicker .drp-calendar.left {
+    clear: none !important;
+    margin-right: 0 !important;
+    float: left !important;
+  }
+
+  .daterangepicker .drp-calendar.left .calendar-table {
+    border-right: 1px solid var(--zamhb-border-color, #e2e8f0);
+    padding-right: 12px;
+  }
+
+  .daterangepicker .drp-calendar.right .calendar-table {
+    padding-left: 12px;
+  }
+
+  .daterangepicker .ranges ul {
+    width: 160px;
+  }
+
+  .daterangepicker.single .ranges ul {
+    width: 100%;
+  }
+
+  .daterangepicker.single .drp-calendar.left {
+    clear: none;
+  }
+
+  .daterangepicker.single .ranges, .daterangepicker.single .drp-calendar {
+    float: left;
+  }
+
+  .daterangepicker {
+    direction: ltr;
+    text-align: left;
+  }
+
+  .daterangepicker .drp-calendar.right {
+    float: left !important;
+  }
+
+  .daterangepicker .drp-calendar.left {
+    clear: none !important;
+    float: left !important;
+  }
+}
+
+@media (min-width: 730px) {
+  .daterangepicker .ranges {
+    width: auto;
+  }
+
+  .daterangepicker .ranges {
+    float: left;
+  }
+
+  .daterangepicker.rtl .ranges {
+    float: right;
+  }
+
+  .daterangepicker .drp-calendar.left {
+    clear: none !important;
+  }
+}
+
+/* ==========================================================================
+   Custom Date State Classes
+   Applied via isCustomDate in booking.js
+   ========================================================================== */
+
+.daterangepicker td.booked-date {
+  position: relative;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.05) 100%);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #dc2626;
+}
+
+.daterangepicker td.booked-date::before {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+.daterangepicker td.booked-date:hover {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.1) 100%);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #b91c1c;
+}
+
+.daterangepicker td.holiday-date {
+  position: relative;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(147, 51, 234, 0.05) 100%);
+  border-color: rgba(168, 85, 247, 0.2);
+  color: #a855f7;
+}
+
+.daterangepicker td.holiday-date::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a855f7' stroke-width='2.5'%3E%3Cpath d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.daterangepicker td.holiday-date:hover {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(147, 51, 234, 0.1) 100%);
+  border-color: rgba(168, 85, 247, 0.3);
+  color: #9333ea;
+}
+
+.daterangepicker td.checked-in-date {
+  position: relative;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.05) 100%);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #16a34a;
+}
+
+.daterangepicker td.checked-in-date::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  width: 8px;
+  height: 8px;
+  border: 2px solid #22c55e;
+  border-right: none;
+  border-top: none;
+}
+
+.daterangepicker td.checked-in-date:hover {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(22, 163, 74, 0.1) 100%);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #15803d;
+}
+
+.daterangepicker td.checked-out-date {
+  position: relative;
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.1) 0%, rgba(249, 115, 22, 0.05) 100%);
+  border-color: rgba(251, 146, 60, 0.3);
+  color: #f97316;
+}
+
+.daterangepicker td.checked-out-date::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fb923c;
+  border-radius: 50%;
+}
+
+.daterangepicker td.checked-out-date:hover {
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.15) 0%, rgba(249, 115, 22, 0.1) 100%);
+  border-color: rgba(251, 146, 60, 0.4);
+  color: #ea580c;
+}
+
+.daterangepicker td.reserved-date {
+  position: relative;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #2563eb;
+}
+
+.daterangepicker td.reserved-date::before {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 8px solid #3b82f6;
+}
+
+.daterangepicker td.reserved-date:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.1) 100%);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #1d4ed8;
+}
+
+.daterangepicker td.disallowed-date {
+  position: relative;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 4px,
+    rgba(239, 68, 68, 0.08) 4px,
+    rgba(239, 68, 68, 0.08) 8px
+  );
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #dc2626;
+  cursor: not-allowed;
+}
+
+.daterangepicker td.disallowed-date::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 18px;
+  height: 2px;
+  background: #ef4444;
+}
+
+.daterangepicker td.disallowed-date::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  width: 18px;
+  height: 2px;
+  background: #ef4444;
+}
+
+.daterangepicker td.previous-holiday-date {
+  position: relative;
+  background: linear-gradient(135deg, rgba(100, 116, 139, 0.1) 0%, rgba(71, 85, 105, 0.05) 100%);
+  border-color: rgba(100, 116, 139, 0.2);
+  color: #64748b;
+}
+
+.daterangepicker td.previous-holiday-date::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border: 2px solid #64748b;
+  border-radius: 50%;
+}
+
+.daterangepicker td.previous-holiday-date:hover {
+  background: linear-gradient(135deg, rgba(100, 116, 139, 0.15) 0%, rgba(71, 85, 105, 0.1) 100%);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #475569;
+}
+
+.daterangepicker td.dsdd {
+  position: relative;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(22, 163, 74, 0.06) 100%);
+  border-color: rgba(34, 197, 94, 0.25);
+  color: #16a34a;
+}
+
+.daterangepicker td.dsdd::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+}
+
+/* Priority: in-range > custom states > hover */
+.daterangepicker td.in-range.booked-date,
+.daterangepicker td.in-range.holiday-date,
+.daterangepicker td.in-range.checked-in-date,
+.daterangepicker td.in-range.checked-out-date,
+.daterangepicker td.in-range.reserved-date,
+.daterangepicker td.in-range.disallowed-date,
+.daterangepicker td.in-range.previous-holiday-date,
+.daterangepicker td.in-range.dsdd {
+  background: linear-gradient(90deg, var(--zamhb-in-range-start, #dbeafe), var(--zamhb-in-range-end, #eff6ff)) !important;
+  border-color: var(--zamhb-primary-border, #bfdbfe) !important;
+  color: var(--zamhb-primary-color, #2563eb) !important;
+}
+
+.daterangepicker td.start-date.booked-date::before,
+.daterangepicker td.start-date.holiday-date::before,
+.daterangepicker td.start-date.checked-in-date::before,
+.daterangepicker td.start-date.checked-out-date::before,
+.daterangepicker td.start-date.reserved-date::before,
+.daterangepicker td.start-date.disallowed-date::before,
+.daterangepicker td.start-date.previous-holiday-date::before,
+.daterangepicker td.start-date.dsdd::before,
+.daterangepicker td.start-date.dsdd::after,
+.daterangepicker td.end-date.booked-date::before,
+.daterangepicker td.end-date.holiday-date::before,
+.daterangepicker td.end-date.checked-in-date::before,
+.daterangepicker td.end-date.checked-out-date::before,
+.daterangepicker td.end-date.reserved-date::before,
+.daterangepicker td.end-date.disallowed-date::before,
+.daterangepicker td.end-date.previous-holiday-date::before,
+.daterangepicker td.end-date.dsdd::before,
+.daterangepicker td.end-date.dsdd::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daterangepicker td,
+  .daterangepicker .drp-buttons .btn,
+  .daterangepicker .ranges li,
+  .daterangepicker select {
+    transition: none !important;
+  }
+
+  .daterangepicker .zamhb-calendar-nav-btn:hover svg {
+    transform: none !important;
+  }
+}

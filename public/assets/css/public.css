@@ -1,0 +1,3926 @@
+﻿@charset "UTF-8";
+:root {
+  --zamhb-primary-color: #059669;
+  --zamhb-secondary-color: #f0fdf4;
+  --zamhb-territory-color: #064e3b;
+  --zamhb-success-color: #10b981;
+  --zamhb-danger-color: #e41749;
+  --zamhb-dark-color: #064e3b;
+  --zamhb-text-color: #064e3b;
+  --zamhb-white-color: #fff;
+  --zamhb-border-color: #a7f3d0;
+  --zamhb-booked-bg-color: #bebcbb;
+  --zamhb-active-bg-color: var(--zamhb-primary-color);
+  --zamhb-inrange-bg-color: #d1fae5;
+  --zamhb-booked-color: var(--zamhb-dark-color);
+  --zamhb-active-color: var(--zamhb-white-color);
+  --zamhb-inrange-color: #065f46;
+  --zamhb-title-font: "Marcellus", Helvetica, Arial, sans-serif;
+  --zamhb-title-font-weight: "Marcellus", Helvetica, Arial, sans-serif;
+  --zamhb-body-font: "Jost", Helvetica, Arial, sans-serif;
+}
+
+/* ============================================================
+ * Native Checkout
+ * Bundled into public.scss. Uses the existing plugin CSS
+ * variables (defined in public.scss :root) â€” no new variables
+ * are introduced here.
+ * ============================================================ */
+.zamhb-native-checkout {
+  color: var(--zamhb-text-color);
+  padding: 40px 0;
+  font-family: var(--zamhb-body-font);
+}
+.zamhb-native-checkout .zamhb-container {
+  max-width: 760px !important;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.zamhb-native-checkout .zamhb-card {
+  background: rgba(241, 245, 249, 0.7803921569);
+  border: 1px solid #e5eaef;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 10px 2px rgba(217, 217, 217, 0.22);
+}
+.zamhb-native-checkout .zamhb-card h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  font-family: var(--zamhb-title-font);
+}
+.zamhb-native-checkout .zamhb-card h3 {
+  margin: 24px 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--zamhb-title-font);
+}
+.zamhb-native-checkout .zamhb-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 600px) {
+  .zamhb-native-checkout .zamhb-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+.zamhb-native-checkout .zamhb-meta-label {
+  font-size: 12px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.zamhb-native-checkout .zamhb-meta-value {
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.zamhb-native-checkout .zamhb-meta-value small {
+  color: #6b7280;
+  font-weight: 400;
+}
+.zamhb-native-checkout .zamhb-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin-bottom: 0;
+}
+.zamhb-native-checkout .zamhb-meta-grid > div {
+  font-size: 14px;
+}
+.zamhb-native-checkout .zamhb-meta-grid strong {
+  color: #6b7280;
+  font-weight: 500;
+  margin-right: 6px;
+}
+.zamhb-native-checkout .zamhb-services-summary-cell {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #e5e7eb;
+  margin-top: 4px;
+}
+.zamhb-native-checkout .zamhb-services-summary-cell #zamhbServicesSummaryList {
+  flex: 1;
+  color: var(--zamhb-text-color);
+}
+.zamhb-native-checkout .zamhb-edit-link {
+  color: var(--zamhb-primary-color);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: auto;
+}
+.zamhb-native-checkout .zamhb-edit-link:hover {
+  color: var(--zamhb-territory-color);
+}
+.zamhb-native-checkout .zamhb-services-editor {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed #e5e7eb;
+}
+.zamhb-native-checkout .zamhb-services-editor[hidden] {
+  display: none;
+}
+.zamhb-native-checkout .zamhb-services-editor h3 {
+  margin: 0 0 12px !important;
+}
+.zamhb-native-checkout .zamhb-form-group {
+  margin-bottom: 14px;
+}
+.zamhb-native-checkout .zamhb-form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.zamhb-native-checkout .zamhb-form-group input[type=text],
+.zamhb-native-checkout .zamhb-form-group input[type=email],
+.zamhb-native-checkout .zamhb-form-group input[type=tel],
+.zamhb-native-checkout .zamhb-form-group input[type=number],
+.zamhb-native-checkout .zamhb-form-group select,
+.zamhb-native-checkout .zamhb-form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--zamhb-white-color);
+  box-sizing: border-box;
+}
+.zamhb-native-checkout .zamhb-form-group input[type=text]:focus,
+.zamhb-native-checkout .zamhb-form-group input[type=email]:focus,
+.zamhb-native-checkout .zamhb-form-group input[type=tel]:focus,
+.zamhb-native-checkout .zamhb-form-group input[type=number]:focus,
+.zamhb-native-checkout .zamhb-form-group select:focus,
+.zamhb-native-checkout .zamhb-form-group textarea:focus {
+  border-color: var(--zamhb-primary-color);
+  outline: 2px solid rgba(171, 137, 101, 0.15);
+}
+.zamhb-native-checkout .zamhb-form-group input[type=text].zamhb-error-input, .zamhb-native-checkout .zamhb-form-group input[type=text].zamhb-error-input:focus,
+.zamhb-native-checkout .zamhb-form-group input[type=email].zamhb-error-input,
+.zamhb-native-checkout .zamhb-form-group input[type=email].zamhb-error-input:focus,
+.zamhb-native-checkout .zamhb-form-group input[type=tel].zamhb-error-input,
+.zamhb-native-checkout .zamhb-form-group input[type=tel].zamhb-error-input:focus,
+.zamhb-native-checkout .zamhb-form-group input[type=number].zamhb-error-input,
+.zamhb-native-checkout .zamhb-form-group input[type=number].zamhb-error-input:focus,
+.zamhb-native-checkout .zamhb-form-group select.zamhb-error-input,
+.zamhb-native-checkout .zamhb-form-group select.zamhb-error-input:focus,
+.zamhb-native-checkout .zamhb-form-group textarea.zamhb-error-input,
+.zamhb-native-checkout .zamhb-form-group textarea.zamhb-error-input:focus {
+  border-color: var(--zamhb-danger-color);
+  outline: 2px solid rgba(228, 23, 73, 0.18);
+}
+.zamhb-native-checkout .zamhb-terms-container input.zamhb-error-input {
+  outline: 2px solid var(--zamhb-danger-color);
+  outline-offset: 2px;
+}
+.zamhb-native-checkout .zamhb-choice-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  transition: border-color 150ms;
+}
+.zamhb-native-checkout .zamhb-choice-option:hover {
+  border-color: var(--zamhb-primary-color);
+}
+.zamhb-native-checkout .zamhb-choice-option input[type=checkbox],
+.zamhb-native-checkout .zamhb-choice-option input[type=radio] {
+  margin-right: 12px;
+  width: 18px;
+  height: 18px;
+}
+.zamhb-native-checkout .zamhb-choice-option label {
+  cursor: pointer;
+  flex: 1;
+  font-size: 14px;
+}
+.zamhb-native-checkout .zamhb-service-option--mandatory input[type=checkbox] {
+  cursor: not-allowed;
+}
+.zamhb-native-checkout .zamhb-service-option--mandatory label {
+  cursor: default;
+}
+.zamhb-native-checkout .zamhb-service-required-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.zamhb-native-checkout .zamhb-choice-title {
+  font-weight: 500;
+}
+.zamhb-native-checkout .zamhb-choice-meta {
+  color: #6b7280;
+  margin-left: 8px;
+  font-size: 13px;
+}
+.zamhb-native-checkout .zamhb-choice-desc {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 6px;
+  margin-left: 30px;
+}
+.zamhb-native-checkout .zamhb-service-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.zamhb-native-checkout .zamhb-service-qty .zamhb-qty-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0 17px;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+  background: var(--zamhb-white-color);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: normal;
+  color: currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.zamhb-native-checkout .zamhb-service-qty input {
+  width: 50px;
+  height: 28px;
+  text-align: center;
+  padding: 4px;
+  background: var(--zamhb-white-color);
+  border: 1px solid #e5e7eb;
+  border-radius: 4px !important;
+  margin: 0;
+}
+.zamhb-native-checkout .zamhb-coupon-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed #e5e7eb;
+}
+.zamhb-native-checkout .zamhb-cart-item-aside {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.zamhb-native-checkout button.zamhb-remove-item {
+  background: var(--zamhb-danger-color);
+  color: var(--zamhb-white-color);
+  padding: 1px 4px;
+  font-size: 12px;
+  height: 13px;
+  border-radius: 3px;
+  display: grid;
+  place-content: center;
+}
+.zamhb-native-checkout .zamhb-add-more-btn {
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  background-color: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+  font-size: 14px;
+  text-decoration: none !important;
+}
+.zamhb-native-checkout .zamhb-add-more-btn:hover {
+  background-color: var(--zamhb-dark-color);
+  color: var(--zamhb-white-color);
+}
+.zamhb-native-checkout .zamhb-coupon-prompt {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+.zamhb-native-checkout .zamhb-coupon-prompt[hidden] {
+  display: none;
+}
+.zamhb-native-checkout .zamhb-coupon-prompt a {
+  color: var(--zamhb-primary-color);
+  font-weight: 500;
+  text-decoration: underline;
+  margin-left: 4px;
+}
+.zamhb-native-checkout .zamhb-coupon-prompt a:hover {
+  color: var(--zamhb-territory-color);
+}
+.zamhb-native-checkout .zamhb-order-review-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.zamhb-native-checkout .zamhb-coupon-panel {
+  margin-top: 12px;
+}
+.zamhb-native-checkout .zamhb-coupon-panel[hidden] {
+  display: none;
+}
+.zamhb-native-checkout .zamhb-coupon-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.zamhb-native-checkout .zamhb-coupon-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px !important;
+  font-size: 14px;
+  margin: 0;
+  height: 43px;
+}
+.zamhb-native-checkout .zamhb-coupon-row button {
+  height: 43px;
+  line-height: 1;
+}
+.zamhb-native-checkout .zamhb-btn-secondary {
+  padding: 10px 16px;
+  border: 1px solid var(--zamhb-primary-color);
+  background: var(--zamhb-white-color);
+  color: var(--zamhb-primary-color);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.zamhb-native-checkout .zamhb-btn-secondary:hover {
+  background: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+}
+.zamhb-native-checkout .zamhb-btn-link {
+  background: none;
+  border: none;
+  color: var(--zamhb-primary-color);
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: underline;
+}
+.zamhb-native-checkout .zamhb-btn-link:hover {
+  background: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+}
+.zamhb-native-checkout .zamhb-coupon-message {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+.zamhb-native-checkout .zamhb-coupon-message.zamhb-msg-error {
+  color: var(--zamhb-danger-color);
+}
+.zamhb-native-checkout .zamhb-coupon-message.zamhb-msg-success {
+  color: var(--zamhb-success-color);
+}
+.zamhb-native-checkout .zamhb-price-table {
+  width: 100%;
+  border: none;
+  border-collapse: collapse;
+}
+.zamhb-native-checkout .zamhb-price-table td {
+  padding: 8px 0;
+  font-size: 14px;
+  border: none;
+}
+.zamhb-native-checkout .zamhb-price-table tr:last-child td {
+  border-bottom: none;
+}
+.zamhb-native-checkout .zamhb-price-table .zamhb-label-col {
+  color: #6b7280;
+}
+.zamhb-native-checkout .zamhb-price-table .zamhb-value-col {
+  text-align: right;
+  font-weight: 500;
+}
+.zamhb-native-checkout .zamhb-total-row td {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--zamhb-text-color);
+  padding-top: 14px !important;
+  border-top: 2px solid var(--zamhb-text-color);
+}
+.zamhb-native-checkout .zamhb-terms-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+.zamhb-native-checkout .zamhb-terms-container input {
+  width: 18px;
+  height: 18px;
+}
+.zamhb-native-checkout .zamhb-terms-container label {
+  font-size: 14px;
+}
+.zamhb-native-checkout .zamhb-terms-container a {
+  color: var(--zamhb-primary-color);
+  text-decoration: underline;
+}
+.zamhb-native-checkout .zamhb-checkout-error {
+  background: #fee2e2;
+  color: var(--zamhb-danger-color);
+  border: 1px solid #fca5a5;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+.zamhb-native-checkout .zamhb-btn-submit {
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms;
+}
+.zamhb-native-checkout .zamhb-btn-submit:hover {
+  background: var(--zamhb-territory-color);
+}
+.zamhb-native-checkout .zamhb-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.zamhb-native-checkout .zamhb-gateway-mount {
+  margin-top: 16px;
+}
+.zamhb-native-checkout .zamhb-gateway-mount > div {
+  min-height: 40px;
+}
+.zamhb-native-checkout .zamhb-no-gateways {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.zamhb-native-checkout .zamhb-bacs-bank-details {
+  display: block;
+  margin: 16px 0;
+  text-align: left;
+}
+.zamhb-native-checkout .zamhb-bacs-bank-details .zamhb-bacs-bank-details-heading {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.zamhb-native-checkout .zamhb-bacs-bank-details .zamhb-bacs-account-name {
+  margin: 16px 0 4px;
+  font-size: 15px;
+}
+.zamhb-native-checkout .zamhb-bacs-bank-details .zamhb-bacs-details {
+  margin: 0;
+  padding: 0 0 0 18px;
+  line-height: 1.7;
+}
+.zamhb-native-checkout .zamhb-bacs-bank-details .zamhb-bacs-details li {
+  word-break: break-word;
+}
+.zamhb-native-checkout .zamhb-card--success {
+  border-color: var(--zamhb-primary-color);
+  background: var(--zamhb-secondary-color);
+}
+.zamhb-native-checkout .zamhb-card--success h2 {
+  color: var(--zamhb-primary-color);
+}
+.zamhb-native-checkout .zamhb-thankyou-meta {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.zamhb-native-checkout .zamhb-thankyou-meta li {
+  padding: 4px 0;
+  font-size: 14px;
+}
+.zamhb-native-checkout .zamhb-thankyou-actions {
+  margin: 20px 0 0;
+}
+.zamhb-native-checkout .zamhb-thankyou-actions .zamhb-btn-submit {
+  display: inline-block;
+  width: auto;
+  padding: 10px 15px;
+  text-decoration: none;
+}
+
+/* ============================================================
+ * Native Checkout â€” Customer Account area
+ * Reuses the same CSS variables and card styling as the
+ * checkout above so the two screens feel like one product.
+ * ============================================================ */
+.zamhb-account {
+  color: var(--zamhb-text-color);
+  padding: 40px 0;
+  font-family: var(--zamhb-body-font);
+}
+.zamhb-account .zamhb-card {
+  background: rgba(241, 245, 249, 0.7803921569);
+  border: 1px solid #e5eaef;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 10px 2px rgba(217, 217, 217, 0.22);
+}
+.zamhb-account .zamhb-card h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  font-family: var(--zamhb-title-font);
+}
+.zamhb-account {
+  /* ---- Login ------------------------------------------------ */
+}
+.zamhb-account--login .zamhb-account-login-box {
+  max-width: 420px;
+}
+.zamhb-account .zamhb-account-login-intro {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 16px;
+}
+.zamhb-account #loginform label {
+  width: 150px;
+}
+.zamhb-account .zamhb-account-login-links {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.zamhb-account .zamhb-account-login-links a {
+  color: var(--zamhb-primary-color);
+  text-decoration: underline;
+}
+.zamhb-account .zamhb-account-login-links .zamhb-sep {
+  color: #9ca3af;
+  margin: 0 6px;
+}
+.zamhb-account {
+  /* ---- Layout ----------------------------------------------- */
+}
+.zamhb-account .zamhb-account-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .zamhb-account .zamhb-account-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.zamhb-account {
+  /* ---- Sidebar nav ------------------------------------------ */
+}
+.zamhb-account .zamhb-account-nav {
+  border: 1px solid #e5eaef;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 10px 2px rgba(217, 217, 217, 0.22);
+  position: sticky;
+  top: 80px;
+}
+.zamhb-account .zamhb-account-user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-bottom: 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed #e5e7eb;
+}
+.zamhb-account .zamhb-account-user img {
+  border-radius: 50%;
+}
+.zamhb-account .zamhb-account-username {
+  font-weight: 600;
+  font-size: 15px;
+}
+.zamhb-account .zamhb-account-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.zamhb-account .zamhb-account-menu li {
+  margin: 0 0 4px;
+}
+.zamhb-account .zamhb-account-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--zamhb-text-color);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 150ms, color 150ms;
+  text-decoration: none !important;
+}
+.zamhb-account .zamhb-account-menu-item .dashicons {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+.zamhb-account .zamhb-account-menu-item:hover, .zamhb-account .zamhb-account-menu-item.is-active {
+  background: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+}
+.zamhb-account {
+  /* ---- Content panels --------------------------------------- */
+}
+.zamhb-account .zamhb-account-content {
+  min-width: 0;
+}
+.zamhb-account .zamhb-account-panel {
+  border: 1px solid #e5eaef;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 10px 2px rgba(217, 217, 217, 0.22);
+}
+.zamhb-account .zamhb-account-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.zamhb-account .zamhb-account-section-head h2, .zamhb-account .zamhb-account-section-head h3 {
+  margin: 0;
+  font-family: var(--zamhb-title-font);
+}
+.zamhb-account .zamhb-account-section-head h2 {
+  font-size: 20px;
+}
+.zamhb-account .zamhb-account-section-head h3 {
+  font-size: 16px;
+}
+.zamhb-account .zamhb-account-section-head--spaced {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px dashed #e5e7eb;
+}
+.zamhb-account .zamhb-account-viewall {
+  font-size: 13px;
+  color: var(--zamhb-primary-color);
+  text-decoration: underline;
+}
+.zamhb-account {
+  /* ---- Dashboard ------------------------------------------- */
+}
+.zamhb-account .zamhb-account-welcome {
+  margin-bottom: 20px;
+}
+.zamhb-account .zamhb-account-welcome h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-family: var(--zamhb-title-font);
+}
+.zamhb-account .zamhb-account-welcome-meta {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+.zamhb-account .zamhb-account-welcome-meta .zamhb-sep {
+  margin: 0 6px;
+}
+.zamhb-account .zamhb-account-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+@media (max-width: 768px) {
+  .zamhb-account .zamhb-account-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.zamhb-account .zamhb-account-stat {
+  background: var(--zamhb-white-color);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 18px 16px;
+  text-align: center;
+  border-top: 3px solid var(--zamhb-primary-color);
+}
+.zamhb-account .zamhb-account-stat--active {
+  border-top-color: var(--zamhb-success-color);
+}
+.zamhb-account .zamhb-account-stat--upcoming {
+  border-top-color: var(--zamhb-primary-color);
+}
+.zamhb-account .zamhb-account-stat--cancelled {
+  border-top-color: var(--zamhb-danger-color);
+}
+.zamhb-account .zamhb-account-stat-value {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.zamhb-account .zamhb-account-stat-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.zamhb-account {
+  /* ---- Tables ----------------------------------------------- */
+}
+.zamhb-account .zamhb-account-table-wrap {
+  overflow-x: auto;
+}
+.zamhb-account .zamhb-account-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.zamhb-account .zamhb-account-table th, .zamhb-account .zamhb-account-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+.zamhb-account .zamhb-account-table thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #6b7280;
+  font-weight: 600;
+}
+.zamhb-account .zamhb-account-actions {
+  white-space: nowrap;
+}
+.zamhb-account .zamhb-account-date-sep {
+  margin: 0 6px;
+  color: #9ca3af;
+}
+.zamhb-account {
+  /* ---- Badges ----------------------------------------------- */
+}
+.zamhb-account .zamhb-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  background: #e5e7eb;
+  color: #374151;
+}
+.zamhb-account .zamhb-badge--processing, .zamhb-account .zamhb-badge--completed {
+  background: #dcfce7;
+  color: #166534;
+}
+.zamhb-account .zamhb-badge--pending, .zamhb-account .zamhb-badge--on-hold, .zamhb-account .zamhb-badge--deposit-payment {
+  background: #fef9c3;
+  color: #854d0e;
+}
+.zamhb-account .zamhb-badge--cancelled, .zamhb-account .zamhb-badge--failed, .zamhb-account .zamhb-badge--refunded {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.zamhb-account {
+  /* ---- Buttons ---------------------------------------------- */
+}
+.zamhb-account .zamhb-btn-link {
+  background: none;
+  border: none;
+  border-radius: 3px;
+  padding: 3px 6px;
+  color: var(--zamhb-primary-color);
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: underline;
+}
+.zamhb-account .zamhb-btn-link:hover {
+  background: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+}
+.zamhb-account .zamhb-btn-link.zamhb-btn-danger {
+  color: var(--zamhb-danger-color);
+}
+.zamhb-account .zamhb-btn-link.zamhb-btn-danger:hover {
+  background: var(--zamhb-danger-color);
+  color: var(--zamhb-white-color);
+}
+.zamhb-account .zamhb-btn-secondary {
+  padding: 10px 16px;
+  border: 1px solid var(--zamhb-primary-color);
+  background: var(--zamhb-white-color);
+  color: var(--zamhb-primary-color);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.zamhb-account .zamhb-btn-submit {
+  padding: 11px 20px;
+  background: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms;
+}
+.zamhb-account .zamhb-btn-submit:hover {
+  background: var(--zamhb-territory-color);
+}
+.zamhb-account .zamhb-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.zamhb-account .zamhb-btn-submit.zamhb-btn-danger {
+  background: var(--zamhb-danger-color);
+}
+.zamhb-account .zamhb-btn-submit.zamhb-btn-danger:hover {
+  filter: brightness(0.92);
+}
+.zamhb-account .zamhb-account-empty {
+  color: #6b7280;
+  font-size: 14px;
+  padding: 12px 0;
+}
+.zamhb-account .zamhb-account-notice {
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.zamhb-account .zamhb-account-notice[hidden] {
+  display: none;
+}
+.zamhb-account .zamhb-account-notice--success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+.zamhb-account .zamhb-account-notice--info {
+  background: #e0f2fe;
+  color: #075985;
+  border: 1px solid #bae6fd;
+}
+.zamhb-account {
+  /* ---- Forms ------------------------------------------------ */
+}
+.zamhb-account .zamhb-account-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 600px) {
+  .zamhb-account .zamhb-account-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+.zamhb-account .zamhb-account-field {
+  margin-bottom: 14px;
+}
+.zamhb-account .zamhb-account-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.zamhb-account .zamhb-account-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--zamhb-white-color);
+  box-sizing: border-box;
+}
+.zamhb-account .zamhb-account-field input:focus {
+  border-color: var(--zamhb-primary-color);
+  outline: 2px solid rgba(171, 137, 101, 0.15);
+}
+.zamhb-account .zamhb-account-form-actions {
+  margin-top: 8px;
+}
+.zamhb-account .zamhb-account-form-msg,
+.zamhb-account .zamhb-account-modal-msg {
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+.zamhb-account .zamhb-account-form-msg.is-error,
+.zamhb-account .zamhb-account-modal-msg.is-error {
+  color: var(--zamhb-danger-color);
+}
+.zamhb-account .zamhb-account-form-msg.is-success,
+.zamhb-account .zamhb-account-modal-msg.is-success {
+  color: var(--zamhb-success-color);
+}
+.zamhb-account {
+  /* ---- Booking detail (modal) ------------------------------- */
+}
+.zamhb-account .zamhb-account-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.zamhb-account .zamhb-account-detail-head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.zamhb-account .zamhb-account-detail-title {
+  margin: 18px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--zamhb-territory-color);
+}
+.zamhb-account .zamhb-account-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.zamhb-account .zamhb-account-detail-table th {
+  text-align: left;
+  font-weight: 500;
+  color: #6b7280;
+  padding: 5px;
+  width: 40%;
+}
+.zamhb-account .zamhb-account-detail-table td {
+  text-align: right;
+  padding: 5px;
+}
+.zamhb-account .zamhb-account-detail-text {
+  font-size: 14px;
+  margin: 0;
+}
+.zamhb-account {
+  /* ---- Cancellation form ------------------------------------ */
+}
+.zamhb-account .zamhb-account-cancel h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.zamhb-account .zamhb-account-field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 12px 0 6px;
+}
+.zamhb-account .zamhb-account-select,
+.zamhb-account .zamhb-account-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--zamhb-white-color);
+  box-sizing: border-box;
+  margin-bottom: 8px;
+}
+.zamhb-account .zamhb-account-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ---- Modal shell (kept outside .zamhb-account scroll context) -- */
+.zamhb-account-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.zamhb-account-modal[hidden] {
+  display: none;
+}
+.zamhb-account-modal .zamhb-account-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.55);
+}
+.zamhb-account-modal .zamhb-account-modal-dialog {
+  position: relative;
+  background: var(--zamhb-white-color);
+  border-radius: 10px;
+  padding: 24px;
+  width: 92%;
+  max-width: 520px;
+  max-height: 86vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+.zamhb-account-modal .zamhb-account-modal-x {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--zamhb-danger-color);
+  cursor: pointer;
+  box-shadow: none;
+}
+.zamhb-account-modal .zamhb-account-modal-loading {
+  text-align: center;
+  color: #6b7280;
+  padding: 20px 0;
+}
+.zamhb-account-modal {
+  /* ----- Multi-accommodation cart ----- */
+}
+.zamhb-account-modal .zamhb-cart-items-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.zamhb-account-modal .zamhb-add-more-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--zamhb-text-color);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--zamhb-text-color);
+  white-space: nowrap;
+}
+.zamhb-account-modal .zamhb-add-more-btn:hover {
+  background: var(--zamhb-text-color);
+  color: #fff;
+}
+.zamhb-account-modal .zamhb-cart-item {
+  background: #fff;
+  border: 1px solid #e5eaef;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.zamhb-account-modal .zamhb-cart-item:last-child {
+  margin-bottom: 0;
+}
+.zamhb-account-modal .zamhb-cart-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.zamhb-account-modal .zamhb-cart-item-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--zamhb-title-font);
+}
+.zamhb-account-modal .zamhb-cart-item-aside {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.zamhb-account-modal .zamhb-cart-item-total {
+  font-weight: 700;
+}
+.zamhb-account-modal .zamhb-remove-item {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  border: none;
+  background: #f1f5f9;
+  color: var(--zamhb-danger-color);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+}
+.zamhb-account-modal .zamhb-remove-item:hover {
+  background: #fee2e2;
+}
+.zamhb-account-modal .zamhb-remove-item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+body.zamhb-account-modal-open {
+  overflow: hidden;
+}
+
+.zamhb-pdf-invoice-download-btn {
+  display: inline-block;
+  margin: 8px 0;
+  padding: 8px 18px;
+  background: #212121;
+  color: #fff !important;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.zamhb-pdf-invoice-download-btn:hover,
+.zamhb-pdf-invoice-download-btn:focus {
+  background: #000;
+  color: #fff !important;
+}
+
+/* Thank-you page: keep the invoice button inline next to "View your bookings". */
+.zamhb-thankyou-actions .zamhb-pdf-invoice-download-btn {
+  display: inline-block;
+  margin: 0 0 0 8px;
+  vertical-align: middle;
+}
+
+@media (max-width: 600px) {
+  .zamhb-pdf-invoice-download-btn {
+    display: block;
+    text-align: center;
+  }
+  .zamhb-thankyou-actions .zamhb-pdf-invoice-download-btn {
+    display: inline-block;
+  }
+}
+body.single .accomodation-gallery .swiper-wrapper {
+  height: auto;
+}
+body.single .accomodation-gallery img {
+  height: 600px;
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+@media (max-width: 782px) {
+  body.single .accomodation-gallery img {
+    height: 450px;
+  }
+}
+body.single .accomodation-gallery .swiper-button-prev,
+body.single .accomodation-gallery .swiper-button-next {
+  width: 40px;
+  height: 50px;
+  line-height: 40px;
+  display: flex;
+  padding: 5px 0;
+  background: var(--zamhb-primary-color);
+  text-align: center;
+}
+body.single .accomodation-gallery .swiper-button-prev .swiper-navigation-icon,
+body.single .accomodation-gallery .swiper-button-next .swiper-navigation-icon {
+  width: 10px;
+}
+body.single .accomodation-gallery .swiper-button-prev .swiper-navigation-icon path,
+body.single .accomodation-gallery .swiper-button-next .swiper-navigation-icon path {
+  fill: #ffffff;
+}
+body.single .accomodation-gallery .swiper-button-prev::after,
+body.single .accomodation-gallery .swiper-button-next::after {
+  display: none;
+  color: #ffffff;
+  font-size: 18px;
+  background: none !important;
+}
+body.single .accomodation-gallery .swiper-button-prev {
+  border-radius: 0 20px 20px 0;
+  left: 0px !important;
+}
+body.single .accomodation-gallery .swiper-button-prev::after {
+  margin-left: -5px;
+}
+body.single .accomodation-gallery .swiper-button-next {
+  border-radius: 20px 0 0 20px;
+  right: 0px !important;
+}
+body.single .accomodation-gallery .swiper-button-next::after {
+  margin-right: -5px;
+}
+
+.room-grid.style1 {
+  gap: 0;
+}
+.room-grid.style1 .grid-item {
+  color: var(--zamhb-white-color);
+  overflow: hidden;
+}
+.room-grid.style1 .grid-item .details-btn:hover {
+  color: #fff;
+}
+.room-grid.style1 .grid-item.half-fluid .right-half {
+  padding: 0 !important;
+  position: absolute;
+  right: 0;
+  left: 50%;
+  margin-left: auto;
+  width: auto;
+}
+@media only screen and (max-width: 991px) {
+  .room-grid.style1 .grid-item.half-fluid .right-half {
+    position: relative;
+    width: 100%;
+    left: 0;
+  }
+}
+.room-grid.style1 .grid-item.half-fluid .left-half {
+  padding: 0 !important;
+  position: absolute;
+  left: 0;
+  right: 50%;
+  margin-left: auto;
+  width: auto;
+}
+@media only screen and (max-width: 991px) {
+  .room-grid.style1 .grid-item.half-fluid .left-half {
+    position: relative;
+    width: 100%;
+    left: 0;
+  }
+}
+.room-grid.style1 .grid-item.half-fluid .image {
+  background-size: cover;
+  background-position: center;
+  min-height: 330px;
+  height: 100%;
+}
+.room-grid.style1 .grid-item.half-fluid .p-title a {
+  color: var(--zamhb-white-color);
+}
+.room-grid.style1 .grid-item:nth-child(even) .contents-col {
+  margin-left: 50%;
+  padding-left: 3rem;
+  padding-right: 0 !important;
+}
+@media only screen and (max-width: 991px) {
+  .room-grid.style1 .grid-item:nth-child(even) .contents-col {
+    margin-left: 0;
+    padding-left: 0.75rem;
+  }
+}
+@media only screen and (max-width: 991px) {
+  .room-grid.style1 .grid-item .container {
+    max-width: 100%;
+  }
+  .room-grid.style1 .grid-item .contents-col {
+    padding-left: 0.75rem;
+  }
+}
+.room-grid.style2 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  -moz-column-gap: 20px;
+       column-gap: 20px;
+}
+.room-grid.style2 .grid-item .item-inner .hover-bg-two {
+  background: linear-gradient(180deg, rgba(113, 155, 14, 0) 0%, rgb(23, 23, 23) 100%);
+}
+.room-grid.style2 .grid-item .item-inner .hover-bg-one {
+  background: #719b0e;
+}
+.room-grid.style2 .grid-item .item-inner .details-info .p-title {
+  color: var(--zamhb-white-color);
+}
+.room-grid.style3 .grid-item {
+  background: #fff5ed;
+  transition: 0.5s;
+}
+.room-grid.style3 .grid-item * {
+  transition: 0.5s;
+}
+.room-grid.style3 .grid-item .details-btn:hover {
+  color: var(--zamhb-white-color);
+}
+.room-grid.style3 .grid-item .best-seller {
+  background: #fff5ed;
+  font-size: 14px;
+  color: #212529;
+  z-index: 2;
+}
+.room-grid.style3 .grid-item:hover img.thumbnail {
+  transform: scale(1.1);
+}
+
+/* --- Modern override for zamzam-room-slider-btn-wrapper nav-btn (replaces old half-pill style) --- */
+.zamzam-room-slider-btn-wrapper .nav-btn {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid var(--zamhb-w-border, #e6e2dc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111827;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    transition: all 0.2s ease;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.zamzam-room-slider-btn-wrapper .nav-btn:hover {
+    background: var(--zamhb-primary-color, #2563eb);
+    color: var(--zamhb-white-color, #ffffff);
+    transform: translateY(-50%) translateX(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.zamzam-room-slider-btn-wrapper .nav-btn::after {
+    display: none;
+}
+
+/* Slider wrapper gets NO border - border lives on each card only */
+.zamhb-widget-slider .zamhb-slider-container,
+.zamhb-widget-slider .zamhb-slider-inner {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+}
+
+/* Pagination dots: center, below cards */
+.zamhb-widget-slider .zamhb-slider-pagination {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    margin: 16px 0 0;
+    z-index: 5;
+}
+.zamhb-widget-slider .zamhb-slider-pagination .swiper-pagination {
+    position: static !important;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: auto !important;
+}
+
+.zamzam-room-slider-btn-wrapper .nav-btn.swiper-button-prev {
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.zamzam-room-slider-btn-wrapper .nav-btn.swiper-button-next {
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+}
+
+.room_slider-inner-wrapper {
+  height: -moz-max-content;
+  height: max-content;
+}
+
+.zamzam-room-slider.zamhb-item-grid .all-features {
+  margin-top: 20px;
+  display: flex;
+  -moz-column-gap: 5px;
+       column-gap: 5px;
+  flex-wrap: wrap;
+}
+.zamzam-room-slider.zamhb-item-grid .all-features .feature {
+  font-size: 14px;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 6px;
+  background: rgba(171, 137, 101, 0.1490196078);
+  color: var(--color-body);
+  padding: 2px 10px;
+}
+.zamzam-room-slider.zamhb-item-grid .all-features .feature i {
+  color: var(--color-primary);
+}
+.zamzam-room-slider.zamhb-item-grid .desc {
+  margin-top: 20px;
+  color: var(--color-body);
+}
+.zamzam-room-slider.zamhb-item-grid.style1 {
+  gap: unset;
+}
+/* --- Override arch/dome border-radius: replace with flat-top modern card --- */
+.zamzam-room-slider.zamhb-item-grid .grid-item.zamhb-modern-card {
+  border-radius: var(--zamhb-w-radius, 14px) !important;
+  overflow: hidden !important;
+}
+/* --- Ensure image wrapper inside slider card has flat top corners --- */
+.zamzam-room-slider.zamhb-item-grid .grid-item.zamhb-modern-card .image-wrapper,
+.zamzam-room-slider.zamhb-item-grid .grid-item.zamhb-modern-card .image-wrapper img {
+  border-radius: 0 !important;
+}
+.zamzam-room-slider.zamhb-item-grid.style1 .grid-item.zamhb-modern-card {
+  border-radius: var(--zamhb-w-radius, 14px) !important;
+  overflow: hidden !important;
+}
+.zamzam-room-slider.zamhb-item-grid.style1 .grid-item.zamhb-modern-card .image-wrapper,
+.zamzam-room-slider.zamhb-item-grid.style1 .grid-item.zamhb-modern-card .image-wrapper img {
+  border-radius: 0 !important;
+}
+.zamzam-room-slider.zamhb-item-grid.style2 .grid-item {
+  border-radius: 0;
+}
+.zamzam-room-slider.zamhb-item-grid.style2 .grid-item .hover-bg-one {
+  background: #00a8be;
+}
+.zamzam-room-slider.zamhb-item-grid.style2 .grid-item .hover-bg-two {
+  background: linear-gradient(180deg, rgba(23, 23, 23, 0) 0%, rgb(23, 23, 23) 100%);
+}
+.zamzam-room-slider.zamhb-item-grid.style3 .grid-item {
+  border-radius: 0;
+}
+.zamzam-room-slider.zamhb-item-grid.style3 .grid-item .hover-bg-two {
+  background: linear-gradient(180deg, rgba(23, 23, 23, 0) 0%, rgb(23, 23, 23) 100%);
+}
+.zamzam-room-slider.zamhb-item-grid.style4 .grid-item {
+  border-radius: 0;
+}
+.zamzam-room-slider.zamhb-item-grid.style4 .grid-item .item-inner .details-info {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 0;
+}
+
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/Jost-VariableFont_wght.ttf");
+}
+@font-face {
+  font-family: "Marcellus";
+  src: url("../fonts/Marcellus-Regular.ttf");
+}
+.daterangepicker.single .ranges,
+.daterangepicker.single .drp-calendar {
+  float: none !important;
+}
+.daterangepicker.dropdown-menu {
+  z-index: 10000;
+}
+.daterangepicker .calendar-table {
+  border: none;
+}
+.daterangepicker .daterangepicker_input {
+  display: none;
+}
+.daterangepicker .drp-buttons {
+  border-top: 1px solid #eee;
+  padding-top: 14px;
+  margin-top: 10px;
+}
+.daterangepicker .drp-buttons .drp-selected {
+  font-weight: 600;
+  color: #444;
+}
+.daterangepicker .drp-buttons .btn {
+  font-size: 0.875rem !important;
+  padding: 6px 10px !important;
+  cursor: pointer;
+  width: auto;
+}
+.daterangepicker .drp-buttons .btn.applyBtn {
+  background-color: var(--zamhb-primary-color);
+  border: 1px solid var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+}
+.daterangepicker .drp-buttons .btn.applyBtn:hover {
+  background-color: transparent;
+  color: var(--zamhb-text-color);
+  border: 1px solid var(--zamhb-primary-color);
+}
+.daterangepicker .drp-buttons .btn.cancelBtn {
+  background-color: transparent;
+  color: var(--zamhb-text-color);
+  border: 1px solid var(--zamhb-primary-color);
+}
+.daterangepicker .drp-buttons .btn.cancelBtn:hover {
+  color: var(--zamhb-white-color);
+  background-color: var(--zamhb-primary-color);
+  border: 1px solid var(--zamhb-primary-color);
+}
+.daterangepicker .drp-buttons.disabled button {
+  background-color: gray;
+  opacity: 0.4;
+}
+.daterangepicker table {
+  color: var(--zamhb-text-color);
+  border: none !important;
+}
+.daterangepicker table tr {
+  display: block;
+  margin-top: 8px;
+}
+.daterangepicker table th, .daterangepicker table td {
+  vertical-align: top;
+  padding: 3px;
+  background: transparent;
+  border-radius: 0px !important;
+  width: 40px !important;
+  max-width: 100%;
+}
+@media (max-width: 1200px) {
+  .daterangepicker table th, .daterangepicker table td {
+    width: 40px !important;
+  }
+}
+@media (max-width: 1100px) {
+  .daterangepicker table th, .daterangepicker table td {
+    width: 35px !important;
+  }
+}
+@media (max-width: 768px) {
+  .daterangepicker table th, .daterangepicker table td {
+    width: 74px !important;
+  }
+}
+.daterangepicker th.available:hover {
+  background-color: var(--zamhb-active-bg-color) !important;
+  color: var(--zamhb-active-color) !important;
+}
+.daterangepicker th.available:hover span {
+  border-color: var(--zamhb-active-color) !important;
+}
+.daterangepicker thead:first-child tr:first-child th {
+  border-block-start: unset;
+}
+.daterangepicker td {
+  text-decoration: none !important;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+}
+.daterangepicker td:hover {
+  background-color: var(--zamhb-active-bg-color) !important;
+  color: var(--zamhb-active-color) !important;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+.daterangepicker td.booked-date {
+  color: var(--zamhb-booked-color) !important;
+  background-color: var(--zamhb-booked-bg-color) !important;
+}
+.daterangepicker td.booked-date.active {
+  color: var(--zamhb-booked-color) !important;
+  background-color: var(--zamhb-booked-bg-color) !important;
+}
+.daterangepicker td.booked-date:hover {
+  background-color: transparent;
+}
+.daterangepicker td.checked-in-date {
+  background-image: linear-gradient(135deg, transparent 50%, var(--zamhb-booked-bg-color) 50%);
+  color: var(--zamhb-booked-color) !important;
+  font-style: italic;
+}
+.daterangepicker td.checked-in-date.active, .daterangepicker td.checked-in-date:hover {
+  background-color: var(--zamhb-active-bg-color) !important;
+  background-image: linear-gradient(135deg, transparent 50%, var(--zamhb-booked-bg-color) 50%);
+  color: var(--zamhb-active-color) !important;
+}
+.daterangepicker td.checked-out-date {
+  background-image: linear-gradient(135deg, var(--zamhb-booked-bg-color) 50%, transparent 50%);
+  font-style: italic;
+}
+.daterangepicker td.holiday-date {
+  color: rgb(255, 0, 0) !important;
+}
+.daterangepicker td.holiday-date:hover {
+  background-color: transparent;
+}
+.daterangepicker td.start-date.active {
+  background-color: var(--zamhb-active-bg-color) !important;
+  color: var(--zamhb-active-color) !important;
+}
+.daterangepicker td.start-date.active:hover {
+  transform: scale(1.08);
+}
+.daterangepicker td.end-date.active, .daterangepicker td.end-date.active:hover {
+  background-color: var(--zamhb-active-bg-color) !important;
+  color: var(--zamhb-active-color) !important;
+}
+.daterangepicker td.end-date.active:hover {
+  transform: scale(1.08);
+}
+.daterangepicker td.in-range {
+  background-color: var(--zamhb-inrange-bg-color) !important;
+  color: var(--zamhb-territory-color) !important;
+  font-weight: 600;
+}
+.daterangepicker td.reserved-date, .daterangepicker td.reserved-date.available {
+  background-color: var(--zamhb-reserved-bg-color) !important;
+  color: var(--zamhb-reserved-color) !important;
+  cursor: not-allowed !important;
+}
+.daterangepicker td.reserved-date:hover {
+  background-color: var(--zamhb-reserved-bg-color) !important;
+  color: var(--zamhb-reserved-color) !important;
+}
+.daterangepicker th {
+  color: #888;
+  font-size: 13px;
+  font-weight: 600;
+  padding-bottom: 10px;
+}
+.daterangepicker .drp-calendar {
+  padding: 10px;
+}
+.daterangepicker .month {
+  font-size: 14px !important;
+  color: #222;
+  padding: 12px 0;
+}
+
+.accomodation-gallery .swiper-slide {
+  overflow: hidden;
+}
+
+.zamhb-day-wise-pricing-table-container {
+  margin-top: 60px;
+  margin-bottom: 60px;
+}
+@media (max-width: 767px) {
+  .zamhb-day-wise-pricing-table-container {
+    padding-inline: 15px;
+  }
+}
+.zamhb-day-wise-pricing-table-container h3.zamhb-day-wise-pricing-table-title {
+  margin-bottom: 10px;
+}
+.zamhb-day-wise-pricing-table-container .zamhb-day-wise-pricing-table-wrapper {
+  overflow: auto;
+}
+.zamhb-day-wise-pricing-table-container .zamhb-day-wise-pricing-table-wrapper table {
+  margin: 0;
+}
+.zamhb-day-wise-pricing-table-container .zamhb-day-wise-pricing-table-wrapper.style-one {
+  background-color: #f6f6f6;
+}
+
+.single-zamhb_accomodation svg {
+  width: 20px;
+  height: auto;
+}
+
+.zamhb-details-page {
+  width: 100%;
+  clear: both;
+}
+.zamhb-details-page svg {
+  width: 20px;
+  height: auto;
+}
+.zamhb-details-page .zamhb-container {
+  padding: 60px 20px 80px;
+  box-sizing: border-box;
+}
+.zamhb-details-page .zamhb-row {
+  align-items: flex-start;
+}
+@media only screen and (max-width: 767px) {
+  .zamhb-details-page .zamhb-container {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+.zamhb-details-page h3.zamhb-day-wise-pricing-table-title {
+  font-weight: 300;
+}
+.zamhb-details-page .accomodation-video {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.zamhb-details-page .accomodation-video iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+@media only screen and (max-width: 767px) {
+  .zamhb-details-page .accomodation-video.zamhb-self-hosted-video {
+    height: auto !important;
+  }
+}
+.zamhb-details-page .accomodation-video video {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+@media only screen and (max-width: 767px) {
+  .zamhb-details-page .accomodation-video video {
+    height: auto;
+  }
+}
+.zamhb-details-page .gallery-wrapper .wp-post-image {
+  width: 100%;
+}
+.zamhb-details-page .basic-information-list {
+  display: flex;
+  align-items: center;
+  -moz-column-gap: 1.5rem;
+       column-gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.zamhb-details-page .basic-information-list .info {
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.zamhb-details-page .basic-information-list .info .info-icon {
+  color: var(--zamhb-primary-color);
+  font-size: 18px;
+}
+.zamhb-details-page .basic-information-list .info img.info-icon {
+  height: 18px;
+}
+.zamhb-details-page .zamhb-archive-wrapper {
+  position: relative;
+}
+.zamhb-details-page .zamhb-archive-wrapper.related-accomodations {
+  padding-top: 120px;
+}
+.zamhb-details-page.zamhb-disabled-booking .zamhb-container .zamhb-row {
+  display: block;
+}
+.zamhb-details-page.zamhb-disabled-booking .zamhb-container #zamhb-contents,
+.zamhb-details-page.zamhb-disabled-booking .zamhb-container #zamhb-aside {
+  width: 100% !important;
+}
+.zamhb-details-page .zamhb-check-in-out-times-area {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+.zamhb-details-page .zamhb-check-in-out-times-area .zamhb-check-in-out-times-title {
+  font-weight: 300;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+.zamhb-details-page .zamhb-check-in-out-times-area p {
+  margin-bottom: 0;
+}
+.zamhb-details-page.style-two .contents-container {
+  padding-top: 53px;
+  padding-bottom: 100px;
+}
+.zamhb-details-page.style-two h3.excerpt {
+  font-weight: 300;
+  padding: 40px 0;
+}
+.zamhb-details-page.style-two .minimal-booking .zamhb-row {
+  gap: 0;
+}
+.zamhb-details-page.style-two .minimal-booking .left-col {
+  background-color: var(--zamhb-primary-color);
+  height: 138px;
+  align-content: center;
+  padding: 0 20px;
+}
+.zamhb-details-page.style-two .minimal-booking .left-col h2 {
+  color: var(--zamhb-white-color);
+}
+.zamhb-details-page.style-two .minimal-booking .right-col {
+  background-color: var(--zamhb-territory-color);
+  height: 138px;
+  align-content: center;
+  padding: 0 20px;
+}
+.zamhb-details-page.style-two .minimal-booking .right-col .btn-main {
+  background-color: transparent;
+  border: solid 1px rgba(255, 255, 255, 0.35);
+  padding: 7px 25px;
+  color: var(--zamhb-white-color);
+}
+.zamhb-details-page.style-two .minimal-booking .right-col .btn-main:hover {
+  color: var(--zamhb-white-color);
+  box-shadow: 2px 2px 20px 0px rgba(29, 29, 31, 0.5);
+}
+.zamhb-details-page.style-two .basic-information-list .info {
+  flex: 0 0 auto;
+  width: calc(25% - 1.56rem);
+}
+@media (max-width: 767px) {
+  .zamhb-details-page.style-two .basic-information-list .info {
+    width: auto;
+    margin-bottom: 15px;
+  }
+}
+.zamhb-details-page.style-two .basic-information-list .info .info-icon {
+  font-size: 40px;
+}
+.zamhb-details-page.style-two .basic-information-list .info .info-title {
+  margin-left: 30px;
+  font-weight: 500;
+  color: var(--zamhb-text-color);
+}
+.zamhb-details-page.style-two .related-accomodations {
+  background: var(--zamhb-secondary-color);
+  padding: 80px 40px 130px 40px;
+}
+.zamhb-details-page.style-two .related-accomodations .zamzam-hotel-booking-heading {
+  text-align: center;
+}
+.zamhb-details-page.style-two .related-accomodations .zamzam-hotel-booking-heading .easy-related-subtitle {
+  font-weight: 500;
+  color: var(--zamhb-text-color);
+}
+.zamhb-details-page.style-two .related-accomodations .zamzam-hotel-booking-heading {
+  margin-bottom: 30px;
+}
+.zamhb-details-page.style-two .accomodation-gallery .swiper-slide {
+  padding: 0 15px;
+  overflow: hidden;
+}
+.zamhb-details-page.style-two .zamhb-day-wise-pricing-table-container {
+  margin-top: 70px;
+  margin-bottom: 70px;
+}
+
+.justify-content-center {
+  justify-content: center !important;
+}
+
+.zamhb-row {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  display: flex;
+  margin-top: calc(-1 * var(--bs-gutter-y));
+  margin-right: calc(-0.5 * var(--bs-gutter-x));
+  margin-left: calc(-0.5 * var(--bs-gutter-x));
+}
+
+@media (min-width: 992px) {
+  .zamhb-col-lg-8 {
+    flex: 0 0 auto;
+    width: 66.66666667%;
+  }
+}
+@media (min-width: 768px) {
+  .zamhb-col-md-6 {
+    flex: 0 0 auto;
+    width: 50%;
+  }
+}
+.zamhb-text-center {
+  text-align: center !important;
+}
+
+.zamhb-text-light {
+  color: #fff;
+}
+
+.zamhb-p-4 {
+  padding: 1.5rem !important;
+}
+
+.zamhb-h-100 {
+  height: 100% !important;
+}
+
+.zamhb-mb-0 {
+  margin-bottom: 0 !important;
+}
+
+nav.zamhb-pagination {
+  margin-top: 50px;
+}
+@media (max-width: 1200px) {
+  nav.zamhb-pagination {
+    padding: 0 15px;
+  }
+}
+nav.zamhb-pagination ul.pagination-list {
+  display: flex;
+  list-style: none;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+nav.zamhb-pagination ul.pagination-list li a,
+nav.zamhb-pagination ul.pagination-list li span {
+  background: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+  border-radius: 3px;
+  padding: 12px 20px;
+  text-decoration: none;
+}
+nav.zamhb-pagination ul.pagination-list li a.current, nav.zamhb-pagination ul.pagination-list li a:hover,
+nav.zamhb-pagination ul.pagination-list li span.current,
+nav.zamhb-pagination ul.pagination-list li span:hover {
+  background: var(--zamhb-dark-color);
+}
+
+.is-layout-constrained > .zamzam-hotel-booking,
+.zamzam-hotel-booking.alignwide {
+  width: 100%;
+  max-width: var(--wp--style--global--wide-size, 1280px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+
+.zamhb-archive-wrapper {
+  min-height: 500px;
+}
+
+.no-customize-support .zamhb-container.zamhb-archive-wrapper {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.no-customize-support .zamhb-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.zamhb-container {
+  max-width: 1200px;
+  margin: auto;
+  width: 100%;
+}
+.zamhb-container .zamhb-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-left: 0;
+  margin-right: 0;
+}
+@media (max-width: 1024px) {
+  .zamhb-container .zamhb-row {
+    flex-wrap: wrap;
+  }
+}
+.zamhb-container #zamhb-contents {
+  width: 58.33333333%;
+}
+@media (max-width: 1200px) {
+  .zamhb-container #zamhb-contents {
+    padding: 0 15px;
+  }
+}
+@media (max-width: 1024px) {
+  .zamhb-container #zamhb-contents {
+    width: 100%;
+    max-width: -webkit-fill-available;
+  }
+}
+.zamhb-container #zamhb-contents.full-width {
+  width: 100%;
+}
+.zamhb-container #zamhb-aside {
+  width: 41.66666667%;
+  display: flex;
+  justify-content: end;
+}
+@media (max-width: 1200px) {
+  .zamhb-container #zamhb-aside {
+    padding: 0 15px;
+    justify-content: start;
+  }
+}
+@media (max-width: 1024px) {
+  .zamhb-container #zamhb-aside {
+    width: 100%;
+  }
+}
+.zamhb-container #zamhb-aside.full-width {
+  width: 100%;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* de-number begin */
+.de-number {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.d-minus,
+.d-plus {
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 24px;
+  width: 36px;
+  height: 36px;
+  line-height: 32px;
+  display: inline-block;
+  vertical-align: middle;
+  text-align: center;
+  -webkit-user-select: none;
+  /* Safari */
+  /* IE 10 and IE 11 */
+  -moz-user-select: none;
+       user-select: none;
+  /* Standard syntax */
+  border-radius: 30px;
+  -moz-border-radius: 30px;
+  -webkit-border-radius: 30px;
+}
+
+.d-minus:active,
+.d-plus:active {
+  background: var(--zamhb-white-color);
+  color: #000;
+}
+
+.de-number input {
+  width: 40px !important;
+  text-align: center;
+  font-size: 20px;
+  border: none;
+  padding: 3px !important;
+  background: none;
+  border: 1px solid;
+}
+
+.de-number .d-minus {
+  position: relative;
+  font-size: 0;
+}
+.de-number .d-minus:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 2px;
+  background: currentColor;
+  width: 10px;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  z-index: 999;
+  opacity: 1;
+}
+
+/* â”€â”€ Booking search bar â”€â”€ */
+.zamhb-search {
+  width: 100%;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1610 100%);
+  border-top: 1px solid rgba(171,137,101,.18);
+}
+.zamhb-search .zamhb-search-form {
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  width: auto;
+  padding: 18px 20px;
+  text-align: left;
+  position: relative;
+  border-right: 1px solid rgba(255,255,255,.07);
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group:last-child {
+  border-right: none;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group .innner-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group .innner-group .zamhb-form-group {
+  width: 100%;
+  padding: 0;
+  border: none;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group.form-title-wrapper {
+  display: none;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group.dates-wrapper {
+  flex: 2.2 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+  gap: 0;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group.dates-wrapper .zamhb-form-group {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 20px;
+  border-right: 1px solid rgba(255,255,255,.07);
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group.dates-wrapper .zamhb-form-group:last-child {
+  border-right: none;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group.submition-wrapper {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  border-right: none;
+  width: auto;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group .field-label {
+  display: block;
+  font-family: var(--zamhb-body-font);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #ffffff;
+  margin: 0 0 5px;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group .form-control {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.92);
+  text-align: left;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  transition: color .15s;
+  max-width: -webkit-fill-available;
+  margin-bottom: 0;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group .form-control:focus {
+  outline: none;
+  box-shadow: none;
+  color: #fff;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group .form-control::placeholder {
+  color: rgba(255,255,255,.35);
+  font-size: 14px;
+}
+.zamhb-search .zamhb-search-form.zamhb-has-calendar-icon .date-pickers-wrapper input,
+.zamhb-search .zamhb-search-form.zamhb-has-calendar-icon .date-pickers-wrapper textarea {
+  padding-right: 28px;
+}
+.zamhb-search .zamhb-search-form.zamhb-has-calendar-icon .zamhb-input-wrapper {
+  position: relative;
+}
+.zamhb-search .zamhb-search-form.zamhb-has-calendar-icon .zamhb-calendar-icon {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: rgba(171,137,101,.6);
+  font-size: 13px;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group .de-number {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group .d-minus,
+.zamhb-search .zamhb-search-form .zamhb-form-group .d-plus {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 24px;
+  transition: background .15s, border-color .15s;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group .d-minus:hover,
+.zamhb-search .zamhb-search-form .zamhb-form-group .d-plus:hover {
+  background: var(--zamhb-primary-color);
+  border-color: var(--zamhb-primary-color);
+  color: #fff;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-group .de-number input {
+  width: 32px !important;
+  color: rgba(255,255,255,.9);
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  display: inline-block;
+  margin-bottom: 0;
+}
+.zamhb-search .zamhb-search-form .zamhb-form-submit-btn {
+  margin-top: 0;
+}
+.zamhb-search .zamhb-search-form .submition-wrapper .zamhb-form-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--zamhb-body-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #0f0f0f;
+  background: var(--zamhb-primary-color);
+  border: none;
+  border-radius: 999px;
+  padding: 13px 28px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .2s, transform .15s;
+  text-decoration: none;
+  outline: none;
+  line-height: 1;
+  width: auto;
+  margin-top: 0;
+}
+.zamhb-search .zamhb-search-form .submition-wrapper .zamhb-form-submit-btn:hover {
+  background: #c4a07a;
+  transform: translateY(-1px);
+}
+.zamhb-search .zamhb-search-form .submition-wrapper .zamhb-form-submit-btn:active {
+  transform: translateY(0);
+}
+.zamhb-search .zamhb-search-form p.err-msg {
+  color: #ff6b6b;
+  display: none;
+  width: 100%;
+  text-align: left;
+  font-size: 11px;
+  margin-top: 4px;
+}
+@media (max-width: 991px) {
+  .zamhb-search .zamhb-search-form {
+    flex-wrap: wrap;
+  }
+  .zamhb-search .zamhb-search-form .zamhb-form-group,
+  .zamhb-search .zamhb-search-form .zamhb-form-group.dates-wrapper {
+    flex: 0 0 50%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .zamhb-search .zamhb-search-form .zamhb-form-group.submition-wrapper {
+    flex: 0 0 100%;
+    justify-content: flex-start;
+    padding: 16px 28px 20px;
+  }
+  .zamhb-search .zamhb-search-form.zamhb-has-calendar-icon .zamhb-calendar-icon {
+    right: 10px;
+  }
+}
+@media (max-width: 767px) {
+  .zamhb-search .zamhb-search-form .zamhb-form-group,
+  .zamhb-search .zamhb-search-form .zamhb-form-group.dates-wrapper {
+    flex: 0 0 100%;
+  }
+  .zamhb-search .zamhb-search-form .zamhb-form-group.dates-wrapper {
+    flex-direction: column;
+    padding: 0;
+  }
+  .zamhb-search .zamhb-search-form .zamhb-form-group.dates-wrapper .zamhb-form-group {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .zamhb-search .zamhb-search-form.zamhb-has-calendar-icon .zamhb-calendar-icon {
+    right: 28px;
+  }
+}
+
+.archive-search-warpper {
+  margin-bottom: 50px;
+}
+
+.zamhb-item-grid {
+  width: 100%;
+  display: grid;
+  gap: 20px;
+  font-family: var(--zamhb-body-font);
+}
+.zamhb-item-grid.zamhb-cols-1 { grid-template-columns: repeat(1, 1fr); }
+.zamhb-item-grid.zamhb-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.zamhb-item-grid.zamhb-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.zamhb-item-grid.zamhb-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.zamhb-item-grid.zamhb-cols-5 { grid-template-columns: repeat(5, 1fr); }
+.zamhb-item-grid.zamhb-cols-6 { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 1199px) {
+  .zamhb-item-grid {
+    padding: 0 15px;
+  }
+}
+@media (max-width: 767px) {
+  .zamhb-item-grid {
+    grid-template-columns: repeat(1, 1fr) !important;
+  }
+}
+.zamhb-item-grid .py-5 {
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+}
+.zamhb-item-grid .col-12 {
+  flex: 0 0 auto;
+  width: 100%;
+}
+@media (min-width: 992px) {
+  .zamhb-item-grid .col-lg-6 {
+    flex: 0 0 auto;
+    width: 50% !important;
+  }
+}
+@media (min-width: 992px) {
+  .zamhb-item-grid .pe-lg-5 {
+    padding-right: 3rem !important;
+  }
+}
+.zamhb-item-grid .col-sm-12 {
+  flex: 0 0 auto;
+  width: 100%;
+}
+.zamhb-item-grid .container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+.zamhb-item-grid .grid-item {
+  position: relative;
+}
+.zamhb-item-grid .grid-item .overflow-hidden {
+  overflow: hidden;
+}
+.zamhb-item-grid .grid-item .item-inner {
+  background-size: cover;
+  background-repeat: no-repeat;
+  visibility: visible;
+  animation-name: fadeInUp;
+  animation-duration: 0.8s;
+  animation-fill-mode: both;
+  transition: 0.5s;
+  outline: none;
+  overflow: hidden;
+}
+.zamhb-item-grid .grid-item .item-inner .accomodation-rating {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.zamhb-item-grid .grid-item .item-inner .accomodation-rating .zamhb-star-rating {
+  font-size: 16px;
+}
+.zamhb-item-grid .grid-item .item-inner .thumbnail {
+  max-width: 100%;
+  height: auto;
+  width: -webkit-fill-available;
+}
+.zamhb-item-grid .grid-item .item-inner .pricing-info {
+  opacity: 0;
+  z-index: 4;
+  margin-top: 40px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: 0.5s;
+  position: absolute;
+  color: var(--zamhb-white-color);
+  text-align: center;
+}
+.zamhb-item-grid .grid-item .item-inner .pricing-info .label {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.zamhb-item-grid .grid-item .item-inner .pricing-info .price {
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+  color: var(--zamhb-white-color);
+  display: flex;
+  align-items: end;
+  width: -moz-max-content;
+  width: max-content;
+  margin-inline: auto;
+}
+.zamhb-item-grid .grid-item .item-inner .pricing-info .details-btn {
+  color: var(--zamhb-white-color);
+  border: solid 1px rgba(255, 255, 255, 0.35);
+  display: inline-block;
+  text-align: center;
+  outline: 0;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0 20px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  border-radius: 0;
+  min-height: 37px;
+  line-height: 37px;
+  font-family: var(--zamhb-body-font);
+  width: -moz-max-content;
+  width: max-content;
+}
+.zamhb-item-grid .grid-item .item-inner .hover-bg-one {
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  background: var(--zamhb-primary-color);
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100% !important;
+  width: 100% !important;
+  top: 0 !important;
+  transition: 0.5s;
+}
+.zamhb-item-grid .grid-item .item-inner .details-info {
+  position: absolute;
+  transition: 0.5s;
+  z-index: 2;
+  color: var(--zamhb-white-color);
+  opacity: 1;
+  bottom: 0 !important;
+  margin-bottom: 1rem;
+  text-align: center !important;
+  width: 100%;
+}
+.zamhb-item-grid .grid-item .item-inner .details-info .title,
+.zamhb-item-grid .grid-item .item-inner .details-info .p-title {
+  margin-bottom: 0;
+  font-size: 26px;
+  line-height: 1.4em;
+  color: var(--zamhb-white-color);
+}
+.zamhb-item-grid .grid-item .item-inner .details-info .capacities {
+  font-size: 14px;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.zamhb-item-grid .grid-item .item-inner .details-info .capacities .capacity {
+  margin-right: 0.5rem !important;
+  margin-left: 0.5rem !important;
+}
+.zamhb-item-grid .grid-item .item-inner .hover-bg-two {
+  position: absolute;
+  background: linear-gradient(180deg, rgba(171, 137, 101, 0) 0%, var(--zamhb-primary-color) 100%);
+  height: 40%;
+  width: 100% !important;
+  background-size: cover;
+  background-repeat: no-repeat;
+  bottom: 0 !important;
+  transition: 0.5s;
+}
+.zamhb-item-grid .grid-item .item-inner:hover .pricing-info {
+  margin-top: 0;
+  opacity: 1;
+}
+.zamhb-item-grid .grid-item .item-inner:hover .hover-bg-one {
+  opacity: 1;
+}
+.zamhb-item-grid .grid-item .item-inner:hover .details-info {
+  opacity: 0;
+}
+@media (max-width: 991.98px) {
+  .zamhb-item-grid.style-two {
+    gap: 50px;
+  }
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner {
+  display: flex;
+  position: relative;
+}
+@media (max-width: 991.98px) {
+  .zamhb-item-grid.style-two .grid-item .zamhb-list-inner {
+    flex-direction: column;
+  }
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-thumb {
+  height: 350px;
+  overflow: hidden;
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-thumb img {
+  width: 100%;
+  transition: 0.35s ease-in-out;
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-pricing {
+  display: flex;
+  align-items: center;
+  width: -moz-fit-content;
+  width: fit-content;
+  background: #fff;
+  padding: 10px 15px;
+  position: absolute;
+  left: 15px;
+  top: 15px;
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-pricing__price {
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  width: -moz-max-content;
+  width: max-content;
+  margin: 0;
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-content {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (max-width: 991.98px) {
+  .zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-content {
+    padding: 15px 20px 0 0;
+  }
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-content .zamhb-list-caps {
+  margin-bottom: 10px;
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-content .zamhb-list-cap {
+  margin-right: 1.5rem;
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-content .zamhb-list-heading {
+  margin-bottom: 0;
+  font-size: 26px;
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-content .zamhb-list-heading a {
+  line-height: 1.4em;
+  color: var(--zamhb-text-color);
+  text-decoration: none;
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-content a.zamhb-list-cta {
+  background: var(--zamhb-primary-color);
+  width: auto;
+  max-width: -moz-max-content;
+  max-width: max-content;
+  color: var(--zamhb-white-color);
+  padding: 8px 20px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+.zamhb-item-grid.style-two .grid-item .zamhb-list-inner .zamhb-list-content a.zamhb-list-cta:hover {
+  background: var(--zamhb-dark-color);
+  color: var(--zamhb-white-color);
+}
+.zamhb-item-grid.style-two .grid-item:hover .zamhb-list-thumb img {
+  transform: scale(1.06);
+}
+
+.zamhb-price del {
+  margin-right: 10px;
+}
+
+@media (max-width: 768px) {
+  .zamhb-booking {
+    width: 100%;
+  }
+}
+.zamhb-booking .zamhb-booking-form {
+  background-color: var(--zamhb-white-color);
+  padding: 35px 45px 35px;
+  border: 1px solid var(--zamhb-border-color);
+  transition: opacity 0.3s;
+  max-width: -webkit-fill-available;
+  position: relative;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-loader {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.38);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  transition: opacity 0.2s ease;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-loader.is-active {
+  display: flex;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-loader__spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.28);
+  border-top-color: #ffffff;
+  border-right-color: var(--zamhb-primary-color, #ab8965);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  animation: zamhb-loader-spin 0.72s linear infinite;
+}
+@keyframes zamhb-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 767px) {
+  .zamhb-booking .zamhb-booking-form {
+    padding: 30px 15px;
+    width: 100%;
+    max-width: -webkit-fill-available;
+  }
+}
+.zamhb-booking .zamhb-booking-form h3 {
+  font-size: 26px;
+}
+.zamhb-booking .zamhb-booking-form h3.field-label {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.zamhb-booking .zamhb-booking-form .label-checkbox,
+.zamhb-booking .zamhb-booking-form .zamhb-time-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.zamhb-booking .zamhb-booking-form .label-checkbox input[type=checkbox],
+.zamhb-booking .zamhb-booking-form .label-checkbox input[type=radio],
+.zamhb-booking .zamhb-booking-form .zamhb-time-slot input[type=checkbox],
+.zamhb-booking .zamhb-booking-form .zamhb-time-slot input[type=radio] {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  opacity: 0;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+.zamhb-booking .zamhb-booking-form .label-checkbox input[type=checkbox]:checked + .zamhb-styled-checkbox:after,
+.zamhb-booking .zamhb-booking-form .label-checkbox input[type=radio]:checked + .zamhb-styled-checkbox:after,
+.zamhb-booking .zamhb-booking-form .zamhb-time-slot input[type=checkbox]:checked + .zamhb-styled-checkbox:after,
+.zamhb-booking .zamhb-booking-form .zamhb-time-slot input[type=radio]:checked + .zamhb-styled-checkbox:after {
+  opacity: 1;
+}
+.zamhb-booking .zamhb-booking-form .label-checkbox .zamhb-styled-checkbox,
+.zamhb-booking .zamhb-booking-form .zamhb-time-slot .zamhb-styled-checkbox {
+  position: relative;
+  width: 17px;
+  min-width: 17px;
+  height: 17px;
+  border: 1px solid var(--zamhb-primary-color);
+  pointer-events: none;
+}
+.zamhb-booking .zamhb-booking-form .label-checkbox .zamhb-styled-checkbox:after,
+.zamhb-booking .zamhb-booking-form .zamhb-time-slot .zamhb-styled-checkbox:after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: var(--zamhb-primary-color);
+  content: "";
+  opacity: 0;
+}
+.zamhb-booking .zamhb-booking-form .form-control {
+  background-color: transparent;
+  display: block;
+  width: 100%;
+  max-width: -webkit-fill-available;
+}
+.zamhb-booking .zamhb-booking-form .form-control:focus {
+  background-color: transparent;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-error-input {
+  border-color: red !important;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-groups {
+  display: grid;
+  margin: 10px 0;
+  grid-template-columns: repeat(2, 1fr);
+  -moz-column-gap: 10px;
+       column-gap: 10px;
+  justify-content: center;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-groups .zamhb-form-group {
+  text-align: center;
+  padding: 10px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-groups .zamhb-form-group .booking-date-picker {
+  margin-bottom: 0;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper {
+  display: contents;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper .field-label {
+  display: none;
+  text-align: center;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper .zamhb-form-group {
+  display: contents;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper.has-time-slots {
+  display: block;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper.has-time-slots .field-label {
+  display: block;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper.has-time-slots .empty-slot-msg {
+  display: none;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper .zamhb-form-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper .zamhb-time-slot {
+  display: flex !important;
+  margin: 0;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper .zamhb-time-slot .zamhb-times {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper .zamhb-time-slot .zamhb-times input {
+  padding: 0;
+  border: none;
+  line-height: normal;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper .zamhb-time-slot .zamhb-times input::-webkit-calendar-picker-indicator {
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+}
+.zamhb-booking .zamhb-booking-form .time-slots-wrapper .time-err-msg {
+  text-align: center;
+}
+.zamhb-booking .zamhb-booking-form .date-err-msg {
+  padding: 10px;
+  margin-bottom: 0 !important;
+  text-align: center;
+}
+.zamhb-booking .zamhb-booking-form p.err-msg {
+  color: red;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group p.capacity-status {
+  margin: 8px 0 0 0;
+  font-size: 13px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group .d-minus,
+.zamhb-booking .zamhb-booking-form .zamhb-form-group .d-plus {
+  background-color: var(--zamhb-primary-color);
+  border-color: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group .de-number input {
+  border: none;
+  outline: none;
+  background: none;
+  margin-bottom: 0;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group label {
+  color: var(--zamhb-dark-color);
+  font-size: 14px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group .zamhb-input-wrapper {
+  position: relative;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group input,
+.zamhb-booking .zamhb-booking-form .zamhb-form-group textarea {
+  border-radius: 0;
+  padding: 10px 10px;
+  border: 1px solid var(--zamhb-primary-color);
+  text-align: center;
+  box-sizing: border-box;
+  line-height: 1.4;
+}
+.zamhb-date-field .zamhb-date-display {
+  box-sizing: border-box;
+  line-height: 1.4;
+  text-align: center;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.dates-wrapper .zamhb-date-field .zamhb-date-display,
+.zamhb-search .zamhb-search-form .zamhb-form-group .zamhb-date-field .zamhb-date-display {
+  display: block;
+  padding: 0;
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-groups .zamhb-date-field .zamhb-date-display {
+  border-color: transparent !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 10px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group h6.field-label {
+  margin-top: 0;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.form-title-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.form-title-wrapper .form-title {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.form-title-wrapper .pricing .base-price {
+  font-weight: 600;
+  font-size: 20px;
+  margin: 0;
+  display: inline-block;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group .zamhb-form-submit-btn {
+  background-color: var(--zamhb-primary-color);
+  border: 1px solid var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+  font-size: 14px;
+  font-weight: 600;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+  padding: 12px 20px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group .zamhb-form-submit-btn:hover {
+  background-color: var(--zamhb-dark-color);
+  border-color: var(--zamhb-dark-color);
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group .zamhb-form-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper {
+  margin-bottom: 20px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-bottom: 10px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 400;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item label .service-name {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .price {
+  text-transform: capitalize;
+  font-size: 14px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector {
+  position: relative;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector p.zamhb-service-qty-err-msg {
+  margin: 2px 0 0 0;
+  max-width: 150px;
+  margin-left: auto;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: right;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector p.zamhb-service-qty-err-msg:empty {
+  display: none;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number .d-minus,
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number .d-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number .d-plus {
+  font-size: 20px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number span.quantity-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--zamhb-border-color);
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number input {
+  border: none;
+  outline: none;
+  width: 34px;
+  font-size: 17px;
+  margin-bottom: 0;
+  height: 20px;
+  text-align: center;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.cost-calculator-wrapper .total-cost-label {
+  display: flex;
+  justify-content: space-between;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.cost-calculator-wrapper .total-cost-label .zamhb-booking-value {
+  display: inline;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.cost-calculator-wrapper .pricing-values {
+  display: none;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.cost-calculator-wrapper .zamhb-booking-total-discounted-pricing {
+  display: none;
+  border-top: 1px dashed;
+  padding-top: 15px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.cost-calculator-wrapper.has-discounted-price .zamhb-booking-total-pricing {
+  font-size: 16px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group.cost-calculator-wrapper.has-discounted-price .zamhb-booking-total-discounted-pricing {
+  display: flex;
+  font-size: 26px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group .staying-type-list {
+  margin: 0;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group .staying-type-list li {
+  list-style: none;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-group .staying-type-list li label {
+  display: flex;
+}
+.zamhb-booking .zamhb-booking-form.zamhb-has-calendar-icon .date-pickers-wrapper input,
+.zamhb-booking .zamhb-booking-form.zamhb-has-calendar-icon .date-pickers-wrapper textarea {
+  padding: 10px 40px 10px 10px;
+  text-align: left;
+}
+.zamhb-booking .zamhb-booking-form.zamhb-has-calendar-icon .zamhb-calendar-icon {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 14px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-err {
+  display: none;
+  margin-bottom: 0;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-err .status {
+  line-height: 1.2;
+  display: none;
+  min-height: 52px;
+  padding: 12px 22px 12px 0;
+  color: var(--zamhb-text-color);
+  align-items: center;
+  gap: 7px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-err .status .status-icon {
+  height: 25px;
+  width: 25px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--zamhb-white-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-form-err .status .status-icon img {
+  height: 16px;
+  width: auto;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-booking-form-customer-details {
+  border-top: 1px solid var(--zamhb-border-color);
+  padding-top: 20px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-booking-form-customer-details .zamhb-booking-form-customer-details-col {
+  display: flex;
+  gap: 30px;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-booking-form-customer-details .zamhb-booking-form-customer-details-col .zamhb-form-group {
+  width: 50%;
+  gap: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-booking-form-customer-details .zamhb-booking-form-customer-details-col .zamhb-form-group input,
+.zamhb-booking .zamhb-booking-form .zamhb-booking-form-customer-details .zamhb-booking-form-customer-details-col .zamhb-form-group textarea {
+  border: 1px solid var(--zamhb-border-color);
+  text-align: start;
+}
+.zamhb-booking .zamhb-booking-form .zamhb-booking-form-customer-details .zamhb-booking-form-customer-details-col .zamhb-form-group textarea {
+  height: calc(100% - 20px);
+}
+.zamhb-booking .zamhb-booking-form.style-two {
+  background-color: var(--zamhb-dark-color);
+  color: var(--zamhb-white-color);
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group h3,
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group h4,
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group h5,
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group h6,
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group input,
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group textarea {
+  color: var(--zamhb-white-color);
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-groups .zamhb-form-group {
+  margin-bottom: 0;
+  padding: 10px;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-groups .zamhb-form-group .d-minus,
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-groups .zamhb-form-group .d-plus {
+  width: 36px;
+  height: 36px;
+}
+.zamhb-booking .zamhb-booking-form.style-two label {
+  color: var(--zamhb-white-color);
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group {
+  margin-bottom: 20px;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group .de-number input {
+  color: var(--zamhb-white-color);
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group #booking-date-picker {
+  background: transparent;
+  border: 1px solid var(--zamhb-white-color);
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group h6.field-label {
+  margin-bottom: 5px;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.form-title-wrapper .form-title {
+  margin-bottom: 0;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.form-title-wrapper .pricing {
+  padding: 0;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.form-title-wrapper .pricing .base-price {
+  font-weight: 600;
+  font-size: 20px;
+  margin: 0;
+  display: inline-block;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group .zamhb-form-submit-btn {
+  text-transform: uppercase;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group .zamhb-form-submit-btn:hover {
+  background-color: var(--zamhb-primary-color);
+  border-color: var(--zamhb-primary-color);
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.extra-services-wrapper {
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .price {
+  color: var(--zamhb-primary-color);
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number .d-minus,
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number .d-plus {
+  padding: 3px 5px 3px 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number span.quantity-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--zamhb-border-color);
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number input {
+  border: none;
+  outline: none;
+  width: 34px;
+  font-size: 17px;
+  margin-bottom: 0;
+  text-align: center;
+}
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-err .status {
+  color: var(--zamhb-white-color);
+}
+.zamhb-booking .zamhb-booking-form[data-pricing-periodicity=per_hour] {
+  width: 100%;
+}
+.zamhb-booking .zamhb-booking-form[data-pricing-periodicity=per_hour] .date-pickers-wrapper {
+  grid-template-columns: 100%;
+}
+.zamhb-booking .zamhb-booking-form[data-pricing-periodicity=per_hour] .date-pickers-wrapper .end-date-pickers-wrapper {
+  display: none;
+}
+
+div#zamzam-hotel-booking-booking-modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+}
+div#zamzam-hotel-booking-booking-modal .zamzam-hotel-booking-booking-overlay {
+  position: fixed;
+  z-index: 8888;
+  width: 100%;
+  height: 100%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.5882352941);
+}
+div#zamzam-hotel-booking-booking-modal .zamzam-hotel-booking-booking-modal-body {
+  display: block;
+  margin: auto;
+  width: 600px;
+  z-index: 9999;
+  position: relative;
+  background: var(--zamhb-white-color);
+  border-radius: 5px 5px 5px 5px;
+  top: 60px;
+}
+@media (max-width: 567px) {
+  div#zamzam-hotel-booking-booking-modal .zamzam-hotel-booking-booking-modal-body {
+    width: 90%;
+  }
+}
+div#zamzam-hotel-booking-booking-modal .zamzam-hotel-booking-booking-modal-body .zamzam-hotel-booking-booking-modal-content {
+  border-radius: 5px 5px 5px 5px;
+}
+div#zamzam-hotel-booking-booking-modal .zamzam-hotel-booking-booking-modal-body .zamzam-hotel-booking-booking-modal-closer {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  background: red;
+  border: 1px solid #ededed;
+  color: var(--zamhb-white-color);
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+div#zamzam-hotel-booking-booking-modal .zamzam-hotel-booking-booking-modal-body .zamhb-booking .zamhb-booking-form {
+  width: auto;
+  height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+
+.woocommerce-uses-block-theme .zamhb-checkout-cart-table {
+  width: 100%;
+  float: none;
+  margin-right: 0;
+  clear: none;
+  margin-bottom: 24px;
+}
+
+#zamhb-cart-block-notice {
+  position: fixed;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  background-color: var(--zamhb-primary-color);
+  color: #fff;
+  text-align: center;
+  padding: 10px 20px;
+  z-index: 2;
+  font-size: 14px;
+  font-weight: 600;
+}
+#zamhb-cart-block-notice.zamhb-cart-block-notice--inline {
+  position: relative !important;
+  border: none;
+}
+#zamhb-cart-block-notice.zamhb-cart-block-notice--inline::before {
+  display: none;
+}
+
+.zamhb-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 0;
+  margin-bottom: 8px;
+}
+.zamhb-calendar-legend .zamhb-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: inherit;
+}
+.zamhb-calendar-legend .zamhb-legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+.zamhb-calendar-legend .zamhb-legend-swatch.zamhb-legend-available {
+  background-color: #fff;
+}
+.zamhb-calendar-legend .zamhb-legend-swatch.zamhb-legend-selected {
+  background-color: var(--zamhb-active-bg-color, #2563eb);
+  border-color: var(--zamhb-active-bg-color, #2563eb);
+}
+.zamhb-calendar-legend .zamhb-legend-swatch.zamhb-legend-inrange {
+  background-color: var(--zamhb-inrange-bg-color, #181818);
+  border-color: var(--zamhb-inrange-bg-color, #181818);
+}
+.zamhb-calendar-legend .zamhb-legend-swatch.zamhb-legend-booked {
+  background-color: var(--zamhb-booked-bg-color, #bebcbb);
+  border-color: var(--zamhb-booked-bg-color, #bebcbb);
+}
+.zamhb-calendar-legend .zamhb-legend-swatch.zamhb-legend-checkin {
+  background-image: linear-gradient(135deg, transparent 50%, var(--zamhb-booked-bg-color, #bebcbb) 50%);
+}
+.zamhb-calendar-legend .zamhb-legend-swatch.zamhb-legend-checkout {
+  background-image: linear-gradient(135deg, var(--zamhb-booked-bg-color, #bebcbb) 50%, transparent 50%);
+}
+.zamhb-calendar-legend .zamhb-legend-swatch.zamhb-legend-holiday {
+  background-color: #fff;
+  border-color: rgb(255, 0, 0);
+  box-shadow: inset 0 0 0 2px rgba(255, 0, 0, 0.25);
+}
+.zamhb-calendar-legend .zamhb-legend-swatch.zamhb-legend-reserved {
+  background-color: var(--zamhb-territory-color, #720eec);
+  border-color: var(--zamhb-territory-color, #720eec);
+}
+
+.zamhb-availability-calendars-area {
+  margin-top: 40px;
+  z-index: 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.zamhb-availability-calendars-area .calendar-title {
+  font-weight: 300;
+  font-size: 26px;
+  margin-bottom: 30px;
+}
+.zamhb-availability-calendars-area .zamhb-availability-calendars {
+  position: relative;
+}
+.zamhb-availability-calendars-area .zamhb-availability-calendars .daterangepicker.show-calendar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start;
+  position: relative;
+  left: 0 !important;
+  top: 0 !important;
+  width: fit-content !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+.daterangepicker .drp-calendar {
+  float: left !important;
+  clear: none !important;
+  padding: 10px 12px !important;
+  max-width: none !important;
+  width: auto !important;
+  box-sizing: border-box;
+}
+.daterangepicker .drp-calendar.left .calendar-table {
+  border-right: 1px solid var(--zamhb-border-color, #e2e8f0);
+  padding-right: 12px;
+}
+.daterangepicker .drp-calendar.right .calendar-table {
+  padding-left: 12px;
+}
+.daterangepicker {
+  width: max-content !important;
+  max-width: calc(100vw - 32px) !important;
+  box-sizing: border-box;
+}
+.daterangepicker .calendar-table table {
+  border-spacing: 2px !important;
+  border-collapse: separate !important;
+  width: auto !important;
+}
+.daterangepicker table tr {
+  display: table-row !important;
+  margin-top: 0 !important;
+}
+.daterangepicker .calendar-table th,
+.daterangepicker .calendar-table td,
+.daterangepicker table th,
+.daterangepicker table td {
+  min-width: 32px !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  padding: 0 !important;
+  font-size: 12.5px !important;
+  vertical-align: middle !important;
+  box-sizing: border-box;
+}
+.daterangepicker th.month {
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 14px !important;
+  padding: 0 6px !important;
+  width: auto !important;
+}
+@media (max-width: 640px) {
+  .zamhb-availability-calendars-area .zamhb-availability-calendars .daterangepicker.show-calendar {
+    width: 100% !important;
+    max-width: 100%;
+    flex-direction: column !important;
+  }
+  .daterangepicker .drp-calendar {
+    float: none !important;
+    width: 100% !important;
+  }
+  .daterangepicker .drp-calendar.left .calendar-table {
+    border-right: none;
+    padding-right: 0;
+  }
+  .daterangepicker .drp-calendar.right .calendar-table {
+    padding-left: 0;
+  }
+}
+.zamhb-availability-calendars-area .zamhb-availability-calendars .ranges {
+  display: block;
+}
+.zamhb-availability-calendars-area .zamhb-availability-calendars-err {
+  color: var(--zamhb-danger-color);
+}
+.zamhb-availability-calendars-area .zamhb-calendar-msg {
+  margin-bottom: 0;
+}
+
+.elementor-widget-container .zamhb-availability-calendars-area {
+  margin-top: 0;
+}
+.elementor-widget-container .zamhb-availability-calendars-area .daterangepicker {
+  width: 100%;
+}
+.elementor-widget-container .zamhb-availability-calendars-area .daterangepicker .calendar {
+  width: 49%;
+}
+@media (max-width: 576px) {
+  .elementor-widget-container .zamhb-availability-calendars-area .daterangepicker .calendar {
+    width: auto;
+  }
+}
+
+.related-accomodations .zamzam-hotel-booking-heading {
+  text-align: center;
+}
+.related-accomodations .zamzam-hotel-booking-heading .easy-related-subtitle {
+  font-weight: 500;
+  color: var(--zamhb-text-color);
+}
+.related-accomodations .zamzam-hotel-booking-heading {
+  margin-bottom: 30px;
+}
+.related-accomodations .grid-item .item-inner {
+  line-height: 0;
+}
+.related-accomodations .grid-item .item-inner .details-info {
+  line-height: 1.7;
+}
+.related-accomodations .zamhb-item-grid .grid-item .item-inner .pricing-info {
+  line-height: 1.7;
+}
+.related-accomodations .nav-btn {
+  display: none;
+}
+
+.zamhb-single-title {
+  margin-top: 0;
+  font-size: 52px;
+  margin-bottom: 20px;
+  line-height: 1.1em;
+}
+
+body.woocommerce-cart li.wc-block-components-product-details__save {
+  border: 1px solid;
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 0.75em;
+  font-weight: 600;
+  padding: 0 0.66em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.woocommerce-cart .wp-block-product-new .wc-block-grid__product-price.price,
+body.woocommerce-cart .wp-block-product-new .wp-block-button {
+  display: none;
+}
+body.woocommerce-cart table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__wrap > * {
+  margin-bottom: 5px;
+}
+
+a.wc-block-components-button.wp-element-button,
+.woocommerce-checkout .place-order .button {
+  background: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+}
+
+@media (min-width: 922px) {
+  .woocommerce.woocommerce-checkout form #customer_details.col2-set,
+  .woocommerce-page.woocommerce-checkout form #customer_details.col2-set {
+    width: 100% !important;
+    float: none;
+    margin-right: 0;
+  }
+}
+@media (min-width: 922px) {
+  .woocommerce.woocommerce-checkout form #order_review,
+  .woocommerce.woocommerce-checkout form #order_review_heading,
+  .woocommerce-page.woocommerce-checkout form #order_review,
+  .woocommerce-page.woocommerce-checkout form #order_review_heading {
+    width: 100% !important;
+    float: none;
+    margin-right: 0;
+    clear: right;
+  }
+}
+.woocommerce-checkout h1,
+.woocommerce-checkout h2,
+.woocommerce-checkout h3 {
+  color: var(--zamhb-dark-color);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+#zamzam-hotel-booking-booking-modal {
+  display: none;
+}
+.zamhb-textarea-full {
+  height: 100%;
+}
+.zamhb-item-grid .p-title a,
+.zamhb-item-grid .grid-item .item-inner .details-info .title a {
+  color: inherit;
+}
+.zamhb-item-grid .grid-item.half-fluid,
+.zamhb-item-grid .grid-item.half-fluid .container,
+.zamhb-item-grid .grid-item.half-fluid .row,
+.zamhb-item-grid .grid-item.half-fluid .zamhb-row,
+.zamhb-item-grid .grid-item.half-fluid .thumbnail-col,
+.zamhb-item-grid .grid-item.half-fluid .contents-col,
+.zamhb-item-grid .grid-item.half-fluid .capacities {
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.woocommerce-checkout h3 {
+  font-size: 20px;
+  border: none !important;
+  padding-bottom: 10px !important;
+}
+.woocommerce-checkout .woocommerce-form-coupon-toggle {
+  display: none;
+}
+.woocommerce-checkout form.checkout {
+  display: grid;
+}
+.woocommerce-checkout form.checkout .zamhb-checkout-cart-table {
+  border: 1px solid var(--zamhb-border-color) !important;
+  border-radius: 12px !important;
+  padding: 20px;
+  margin-bottom: 45px;
+}
+.woocommerce-checkout form.checkout .zamhb-checkout-cart-table table {
+  border: none;
+}
+.woocommerce-checkout form.checkout .zamhb-checkout-cart-table tr td {
+  border-right: none;
+}
+.woocommerce-checkout form.checkout .zamhb-checkout-cart-table tr td:nth-child(3) {
+  text-align: right !important;
+  padding-right: 0 !important;
+}
+.woocommerce-checkout form.checkout .zamhb-checkout-cart-table thead th {
+  padding: 10px 0px !important;
+}
+.woocommerce-checkout form.checkout .zamhb-checkout-cart-table thead th:nth-child(3) {
+  text-align: right !important;
+  padding-right: 0 !important;
+}
+.woocommerce-checkout form.checkout .col2-set,
+.woocommerce-checkout form.checkout #order_review {
+  background: var(--zamhb-white-color);
+  border: 1px solid var(--zamhb-border-color) !important;
+  border-radius: 12px !important;
+  padding: 20px !important;
+  margin-bottom: 45px;
+}
+.woocommerce-checkout form.checkout .col2-set .col-1,
+.woocommerce-checkout form.checkout .col2-set .col-2,
+.woocommerce-checkout form.checkout #order_review .col-1,
+.woocommerce-checkout form.checkout #order_review .col-2 {
+  width: 100%;
+}
+.woocommerce-checkout form.checkout .form-row {
+  margin-bottom: 16px;
+}
+.woocommerce-checkout form.checkout .form-row label {
+  display: block;
+  font-size: 13px;
+  color: var(--zamhb-text-color);
+  margin-bottom: 6px;
+}
+.woocommerce-checkout form.checkout .form-row input,
+.woocommerce-checkout form.checkout .form-row select,
+.woocommerce-checkout form.checkout .form-row .select2-container .select2-selection--single,
+.woocommerce-checkout form.checkout .form-row textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--zamhb-border-color);
+  border-radius: 10px;
+  background: var(--zamhb-white-color);
+  color: var(--zamhb-text-color);
+  transition: all 0.25s ease;
+}
+.woocommerce-checkout form.checkout .form-row input:focus,
+.woocommerce-checkout form.checkout .form-row select:focus,
+.woocommerce-checkout form.checkout .form-row .select2-container .select2-selection--single:focus,
+.woocommerce-checkout form.checkout .form-row textarea:focus {
+  border-color: var(--zamhb-primary-color);
+  box-shadow: 0 0 0 2px rgba(171, 137, 101, 0.15);
+  outline: none;
+}
+.woocommerce-checkout form.checkout table.shop_table {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+}
+.woocommerce-checkout form.checkout table.shop_table thead th {
+  text-align: left;
+  font-size: 13px;
+  color: var(--zamhb-territory-color);
+  padding-bottom: 10px;
+  border: none;
+  border-bottom: 1px solid var(--zamhb-border-color);
+  background: transparent;
+}
+.woocommerce-checkout form.checkout table.shop_table thead th.zamhb-product-quantity {
+  text-align: right !important;
+}
+.woocommerce-checkout form.checkout table.shop_table thead th:last-child {
+  text-align: right;
+  padding-right: 0 !important;
+}
+.woocommerce-checkout form.checkout table.shop_table tbody tr td {
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid var(--zamhb-border-color);
+  font-size: 14px;
+  color: var(--zamhb-text-color);
+  background: transparent;
+}
+.woocommerce-checkout form.checkout table.shop_table tbody tr td:last-child {
+  text-align: right !important;
+  padding-right: 0 !important;
+}
+.woocommerce-checkout form.checkout table.shop_table tbody tr:last-child td {
+  border-bottom: none;
+}
+.woocommerce-checkout form.checkout table.shop_table tbody tr .product-name {
+  font-weight: 500;
+}
+.woocommerce-checkout form.checkout table.shop_table tbody tr .product-total {
+  text-align: right;
+  font-weight: 500;
+}
+.woocommerce-checkout form.checkout table.shop_table tfoot tr td,
+.woocommerce-checkout form.checkout table.shop_table tfoot tr th {
+  padding: 10px 0;
+  font-size: 14px;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.woocommerce-checkout form.checkout table.shop_table tfoot tr td:nth-last-child(1),
+.woocommerce-checkout form.checkout table.shop_table tfoot tr th:nth-last-child(1) {
+  text-align: right;
+  padding-right: 0 !important;
+}
+.woocommerce-checkout form.checkout table.shop_table tfoot tr.order-total td {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--zamhb-primary-color);
+}
+.woocommerce-checkout form.checkout #payment {
+  background: transparent;
+  margin-top: 20px;
+}
+.woocommerce-checkout form.checkout #payment .wc_payment_methods {
+  padding: 0;
+  border-bottom: none !important;
+}
+.woocommerce-checkout form.checkout #payment .wc_payment_methods .wc_payment_method {
+  border: 1px solid var(--zamhb-border-color);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  transition: all 0.25s ease;
+}
+.woocommerce-checkout form.checkout #payment .wc_payment_methods .wc_payment_method:hover {
+  border-color: var(--zamhb-primary-color);
+  background: var(--zamhb-secondary-color);
+}
+.woocommerce-checkout form.checkout #payment .wc_payment_methods .wc_payment_method input[type=radio] {
+  margin-right: 8px;
+}
+.woocommerce-checkout form.checkout #payment .wc_payment_methods .wc_payment_method label {
+  font-weight: 500;
+  color: var(--zamhb-dark-color);
+}
+.woocommerce-checkout form.checkout #payment .wc_payment_methods .wc_payment_method .payment_box {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--zamhb-text-color);
+}
+.woocommerce-checkout form.checkout #payment .place-order {
+  padding: 0;
+}
+.woocommerce-checkout form.checkout #place_order {
+  width: 100%;
+  margin-top: 15px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.woocommerce-checkout form.checkout #place_order:hover {
+  background: var(--zamhb-territory-color);
+  transform: translateY(-1px);
+}
+.woocommerce-checkout form.checkout #place_order:active {
+  transform: scale(0.98);
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions__left {
+  display: flex;
+  align-items: center;
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions__left .zamhb-add-more-btn {
+  white-space: nowrap;
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions__right {
+  flex-shrink: 0;
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions .zamhb-add-more-btn {
+  border-radius: 10px;
+  padding: 12px 14px;
+  background-color: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions .zamhb-coupon-wrap {
+  width: -moz-fit-content;
+  width: fit-content;
+  margin-left: auto;
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions .zamhb-coupon-wrap p.zamhb-coupon-toggle {
+  text-align: right;
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions .zamhb-coupon-wrap .zamhb-coupon-fields .form-row {
+  display: flex;
+  align-items: center;
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions .zamhb-coupon-wrap .zamhb-coupon-fields .form-row .zamhb-coupon-code {
+  width: 250px;
+  max-width: 100%;
+  margin-right: 10px;
+}
+.woocommerce-checkout form.checkout .zamhb-order-review-actions .zamhb-coupon-wrap .zamhb-coupon-fields .form-row button.zamhb-apply-coupon {
+  border-radius: 10px;
+  padding: 12px 14px;
+  background-color: var(--zamhb-primary-color);
+  color: var(--zamhb-white-color);
+}
+.woocommerce-checkout .woocommerce-error,
+.woocommerce-checkout .woocommerce-message,
+.woocommerce-checkout .woocommerce-info {
+  padding: 12px 40px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.woocommerce-checkout .woocommerce-error.woocommerce-error,
+.woocommerce-checkout .woocommerce-message.woocommerce-error,
+.woocommerce-checkout .woocommerce-info.woocommerce-error {
+  background: rgba(228, 23, 73, 0.1);
+  color: var(--zamhb-danger-color);
+}
+.woocommerce-checkout .woocommerce-error.woocommerce-message,
+.woocommerce-checkout .woocommerce-message.woocommerce-message,
+.woocommerce-checkout .woocommerce-info.woocommerce-message {
+  background: rgba(30, 199, 52, 0.1);
+  color: var(--zamhb-success-color);
+}
+.woocommerce-checkout .woocommerce-error.woocommerce-info,
+.woocommerce-checkout .woocommerce-message.woocommerce-info,
+.woocommerce-checkout .woocommerce-info.woocommerce-info {
+  background: var(--zamhb-secondary-color);
+  color: var(--zamhb-territory-color);
+}
+.woocommerce-checkout .wc-block-components-order-summary h3.wc-block-components-product-name {
+  padding: 0 !important;
+  margin: 0;
+}
+.woocommerce-checkout .wc-block-components-order-summary input.zamhb-block-qty-input {
+  width: 60px !important;
+  padding: 2px 6px !important;
+  border: 1px solid #ccc !important;
+  border-radius: 3px !important;
+  text-align: center !important;
+  height: 24px;
+  margin: 0;
+}
+
+body.rtl .zamhb-availability-calendars-area .zamhb-availability-calendars .daterangepicker {
+  left: auto !important;
+  right: 0 !important;
+}
+
+#searchResult {
+  background: #ab8965 !important;
+}
+
+@media (min-width: 564px) {
+  .brxe-zamhb-availability-calendar .daterangepicker {
+    width: -moz-max-content;
+    width: max-content;
+  }
+}
+
+.brxe-zamhb-room-slider {
+  position: relative;
+}
+
+.elementor-widget-zamhb-room-basic-info .zamhb-basic-information-wrapper .basic-information-list {
+  margin: 0;
+  display: flex;
+}
+.elementor-widget-zamhb-room-basic-info .zamhb-basic-information-wrapper .price {
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  gap: 5px;
+}
+
+.elementor-widget-zamhb-room-grid {
+  width: 100%;
+}
+
+.zamhb-cart-remove-btn,
+.zamhb-block-remove-btn {
+  background: transparent !important;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  color: var(--zamhb-danger-color, #e41749) !important;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  height: 24px;
+  padding: 0 10px !important;
+}
+.zamhb-cart-remove-btn i,
+.zamhb-block-remove-btn i {
+  font-size: 12px;
+}
+.zamhb-cart-remove-btn:hover,
+.zamhb-block-remove-btn:hover {
+  background-color: var(--zamhb-danger-color, #e41749) !important;
+  color: var(--zamhb-white-color) !important;
+  border-color: var(--zamhb-danger-color, #e41749) !important;
+}
+
+.zamhb-cart-remove-btn {
+  margin-left: 4px;
+}
+
+.zamhb-booking-form .zamhb-input-wrapper .zamhb-date-field {
+  border: 1px solid var(--zamhb-primary-color);
+}
+.zamhb-booking-form .zamhb-input-wrapper .zamhb-date-field input {
+  border: 0 !important;
+}
+
+.zamhb-booking .zamhb-booking-form.style-two .zamhb-form-group.extra-services-wrapper .service-list .service-item .price-quantity .service-quantity-selector .de-number .d-plus {
+  padding: 1px 2px 5px 1px;
+}
+
+.zamhb-global-rating-area .zamhb-add-review-button {
+  text-decoration: none !important;
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Luxury Card v2  â€“  archive style-one redesign
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.zamhb-lux-card{--lux-radius:4px;--lux-shadow:none;--lux-shadow-hover:0 10px 36px rgba(0,0,0,.16);--lux-gold:var(--zamhb-primary-color,#ab8965);--lux-dark:var(--zamhb-dark-color,#181818)}
+.zamhb-lux-card__link{display:flex;flex-direction:column;text-decoration:none!important;color:inherit;background:#fff;border-radius:4px;overflow:hidden;box-shadow:none;border:1px solid #e0d5c8;transition:box-shadow .3s ease,transform .3s ease;height:100%}
+.zamhb-lux-card__link:hover{box-shadow:var(--lux-shadow-hover);transform:translateY(-5px);color:inherit;text-decoration:none!important}
+.zamhb-lux-card__img-wrap{position:relative;overflow:hidden;aspect-ratio:16/11;flex-shrink:0}
+.zamhb-lux-card__img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.zamhb-lux-card__link:hover .zamhb-lux-card__img{transform:scale(1.05)}
+.zamhb-lux-card__price-tag{position:absolute;top:14px;left:14px;background:rgba(10,10,10,.78);backdrop-filter:blur(4px);color:#fff;font-family:var(--zamhb-body-font,"Jost",sans-serif);font-size:13px;font-weight:700;padding:5px 11px;border-radius:3px;display:inline-flex;align-items:baseline;gap:3px;line-height:1.5}
+.zamhb-lux-card__price-tag bdi,.zamhb-lux-card__price-tag .woocommerce-Price-amount{color:#fff!important;font-size:15px}
+.zamhb-lux-card__per{font-size:11px;font-weight:400;opacity:.82;text-transform:uppercase;letter-spacing:.06em}
+.zamhb-lux-card__body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
+.zamhb-lux-card__title{font-family:var(--zamhb-title-font,"Marcellus",Georgia,serif);font-size:21px;font-weight:400;color:var(--lux-dark);margin:0;line-height:1.25;letter-spacing:.01em;text-decoration:none!important}
+.zamhb-lux-card__subtitle{font-family:var(--zamhb-body-font,"Jost",sans-serif);font-size:13px;color:#999;margin:0;line-height:1.5;text-decoration:none!important}
+.zamhb-lux-card__amenities{list-style:none;margin:0;padding:10px 0;padding-left:0!important;display:flex;flex-wrap:wrap;gap:12px;border-top:none;border-bottom:none}
+.zamhb-lux-card__amenity{display:inline-flex;align-items:center;gap:5px;font-family:var(--zamhb-body-font,"Jost",sans-serif);font-size:12.5px;color:#555;text-decoration:none!important}
+.zamhb-lux-card__amenity i,.zamhb-lux-card__amenity svg{color:var(--lux-gold);flex-shrink:0}
+.zamhb-lux-card__excerpt{font-family:var(--zamhb-body-font,"Jost",sans-serif);font-size:13.5px;color:#666;line-height:1.65;margin:0}
+.zamhb-lux-card__cta{display:inline-flex;align-items:center;font-family:var(--zamhb-body-font,"Jost",sans-serif);font-size:13px;font-weight:600;color:var(--lux-dark);letter-spacing:.04em;margin-top:auto;padding-top:6px;text-decoration:none!important;transition:color .2s}
+.zamhb-lux-card__link:hover .zamhb-lux-card__cta{color:var(--lux-gold)}
+.zamhb-item-grid.style-one{gap:28px}
+@media (max-width:991px){.zamhb-item-grid.style-one.zamhb-cols-3{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:600px){.zamhb-item-grid.style-one{grid-template-columns:1fr!important;gap:18px}.zamhb-lux-card__title{font-size:18px}}
+/* â•â•â• end lux card â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+.zamhb-lux-card__img-wrap,.zamhb-lux-card__body{outline:none!important;box-shadow:none!important}
+.zamhb-lux-card a,.zamhb-lux-card a:hover,.zamhb-lux-card a:visited{text-decoration:none!important}
+

@@ -1,0 +1,1241 @@
+/* ============================================================
+ * Native Checkout
+ * Bundled into public.scss. Uses the existing plugin CSS
+ * variables (defined in public.scss :root) — no new variables
+ * are introduced here.
+ * ============================================================ */
+
+.zamhb-native-checkout {
+    color: var(--zamhb-text-color);
+    padding: 40px 0;
+    font-family: var(--zamhb-body-font);
+
+    .zamhb-container {
+        max-width: 760px !important;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    .zamhb-card {
+        background: #f1f5f9c7;
+        border: 1px solid #e5eaef;
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 10px 2px rgb(217 217 217 / 22%);
+
+        h2 {
+            margin: 0 0 16px;
+            font-size: 20px;
+            font-weight: 600;
+            font-family: var(--zamhb-title-font);
+        }
+
+        h3 {
+            margin: 24px 0 12px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: var(--zamhb-title-font);
+        }
+    }
+
+    .zamhb-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+
+        @media (max-width: 600px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .zamhb-meta-label {
+        font-size: 12px;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .zamhb-meta-value {
+        font-size: 15px;
+        font-weight: 500;
+        margin-top: 4px;
+
+        small {
+            color: #6b7280;
+            font-weight: 400;
+        }
+    }
+
+    .zamhb-meta-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 16px;
+        margin-bottom: 0;
+
+        >div {
+            font-size: 14px;
+        }
+
+        strong {
+            color: #6b7280;
+            font-weight: 500;
+            margin-right: 6px;
+        }
+    }
+
+    .zamhb-services-summary-cell {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px;
+        padding-top: 6px;
+        border-top: 1px dashed #e5e7eb;
+        margin-top: 4px;
+
+        #zamhbServicesSummaryList {
+            flex: 1;
+            color: var(--zamhb-text-color);
+        }
+    }
+
+    .zamhb-edit-link {
+        color: var(--zamhb-primary-color);
+        font-size: 13px;
+        text-decoration: underline;
+        cursor: pointer;
+        margin-left: auto;
+
+        &:hover {
+            color: var(--zamhb-territory-color);
+        }
+    }
+
+    .zamhb-services-editor {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px dashed #e5e7eb;
+
+        &[hidden] {
+            display: none;
+        }
+
+        h3 {
+            margin: 0 0 12px !important;
+        }
+    }
+
+    .zamhb-form-group {
+        margin-bottom: 14px;
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+            background: var(--zamhb-white-color);
+            box-sizing: border-box;
+
+            &:focus {
+                border-color: var(--zamhb-primary-color);
+                outline: 2px solid rgba(171, 137, 101, 0.15);
+            }
+
+            // Marked by JS when a required field is empty at submit
+            // time. Cleared on the next input/change so the red
+            // border only lingers while the field is still wrong.
+            &.zamhb-error-input,
+            &.zamhb-error-input:focus {
+                border-color: var(--zamhb-danger-color);
+                outline: 2px solid rgba(228, 23, 73, 0.18);
+            }
+        }
+    }
+
+    // Same error treatment for the terms checkbox so a missed accept
+    // is highlighted alongside the field errors.
+    .zamhb-terms-container input.zamhb-error-input {
+        outline: 2px solid var(--zamhb-danger-color);
+        outline-offset: 2px;
+    }
+
+    .zamhb-choice-option {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 12px 16px;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        transition: border-color 150ms;
+
+        &:hover {
+            border-color: var(--zamhb-primary-color);
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+        }
+
+        label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 14px;
+        }
+    }
+
+    // A mandatory service is rendered ticked + disabled: it stays in the
+    // booking, only its quantity is still editable.
+    .zamhb-service-option--mandatory {
+        input[type="checkbox"] {
+            cursor: not-allowed;
+        }
+
+        label {
+            cursor: default;
+        }
+    }
+
+    .zamhb-service-required-badge {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 8px;
+        border-radius: 10px;
+        background: #f3f4f6;
+        color: #6b7280;
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        vertical-align: middle;
+    }
+
+    .zamhb-choice-title {
+        font-weight: 500;
+    }
+
+    .zamhb-choice-meta {
+        color: #6b7280;
+        margin-left: 8px;
+        font-size: 13px;
+    }
+
+    .zamhb-choice-desc {
+        flex-basis: 100%;
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 6px;
+        margin-left: 30px;
+    }
+
+    .zamhb-service-qty {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+
+        .zamhb-qty-btn {
+            width: 28px;
+            height: 28px;
+            padding: 0 17px;
+            border-radius: 4px;
+            border: 1px solid #e5e7eb;
+            background: var(--zamhb-white-color);
+            cursor: pointer;
+            font-size: 16px;
+            line-height: normal;
+            color: currentColor;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        input {
+            width: 50px;
+            height: 28px;
+            text-align: center;
+            padding: 4px;
+            background: var(--zamhb-white-color);
+            border: 1px solid #e5e7eb;
+            border-radius: 4px !important;
+            margin: 0;
+        }
+    }
+
+    .zamhb-coupon-section {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px dashed #e5e7eb;
+    }
+    .zamhb-cart-item-aside {
+        display: flex;
+        align-items: center;
+        gap:5px;
+    }
+    button.zamhb-remove-item {
+        background: var(--zamhb-danger-color);
+        color: var(--zamhb-white-color);
+        padding: 1px 4px;
+        font-size: 12px;
+        height: 13px;
+        border-radius: 3px;
+        display: grid;
+        place-content: center;
+    }
+    .zamhb-add-more-btn {
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        background-color: var(--zamhb-primary-color);
+        color: var(--zamhb-white-color);
+        font-size: 14px;
+        text-decoration: none !important;
+        &:hover {
+            background-color: var(--zamhb-dark-color);
+            color: var(--zamhb-white-color);
+        }
+    }
+    .zamhb-coupon-prompt {
+        margin: 0;
+        font-size: 14px;
+        color: #6b7280;
+
+        &[hidden] {
+            display: none;
+        }
+        a {
+            color: var(--zamhb-primary-color);
+            font-weight: 500;
+            text-decoration: underline;
+            margin-left: 4px;
+
+            &:hover {
+                color: var(--zamhb-territory-color);
+            }
+        }
+    }
+
+    .zamhb-order-review-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .zamhb-coupon-panel {
+        margin-top: 12px;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .zamhb-coupon-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+
+        input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px !important;
+            font-size: 14px;
+            margin: 0;
+            height: 43px;
+        }
+
+        button {
+            height: 43px;
+            line-height: 1;
+        }
+    }
+
+    .zamhb-btn-secondary {
+        padding: 10px 16px;
+        border: 1px solid var(--zamhb-primary-color);
+        background: var(--zamhb-white-color);
+        color: var(--zamhb-primary-color);
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+
+        &:hover {
+            background: var(--zamhb-primary-color);
+            color: var(--zamhb-white-color);
+        }
+    }
+
+    .zamhb-btn-link {
+        background: none;
+        border: none;
+        color: var(--zamhb-primary-color);
+        cursor: pointer;
+        font-size: 13px;
+        text-decoration: underline;
+        &:hover {
+            background: var(--zamhb-primary-color);
+            color: var(--zamhb-white-color);
+        }
+    }
+
+    .zamhb-coupon-message {
+        margin: 8px 0 0;
+        font-size: 13px;
+
+        &.zamhb-msg-error {
+            color: var(--zamhb-danger-color);
+        }
+
+        &.zamhb-msg-success {
+            color: var(--zamhb-success-color);
+        }
+    }
+
+    .zamhb-price-table {
+        width: 100%;
+        border: none;
+        border-collapse: collapse;
+
+        td {
+            padding: 8px 0;
+            font-size: 14px;
+            border: none;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .zamhb-label-col {
+            color: #6b7280;
+        }
+
+        .zamhb-value-col {
+            text-align: right;
+            font-weight: 500;
+        }
+    }
+
+    .zamhb-total-row td {
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        color: var(--zamhb-text-color);
+        padding-top: 14px !important;
+        border-top: 2px solid var(--zamhb-text-color);
+    }
+
+    .zamhb-terms-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding: 0 4px;
+
+        input {
+            width: 18px;
+            height: 18px;
+        }
+
+        label {
+            font-size: 14px;
+        }
+
+        a {
+            color: var(--zamhb-primary-color);
+            text-decoration: underline;
+        }
+    }
+
+    .zamhb-checkout-error {
+        background: #fee2e2;
+        color: var(--zamhb-danger-color);
+        border: 1px solid #fca5a5;
+        padding: 10px 14px;
+        border-radius: 6px;
+        margin-bottom: 14px;
+        font-size: 14px;
+    }
+
+    .zamhb-btn-submit {
+        width: 100%;
+        padding: 14px 20px;
+        background: var(--zamhb-primary-color);
+        color: var(--zamhb-white-color);
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 150ms;
+
+        &:hover {
+            background: var(--zamhb-territory-color);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+    }
+
+    .zamhb-gateway-mount {
+        margin-top: 16px;
+
+        >div {
+            min-height: 40px;
+        }
+    }
+
+    .zamhb-no-gateways {
+        background: #fef3c7;
+        color: #92400e;
+        padding: 12px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    .zamhb-bacs-bank-details {
+        display: block;
+        margin: 16px 0;
+        text-align: left;
+
+        .zamhb-bacs-bank-details-heading {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .zamhb-bacs-account-name {
+            margin: 16px 0 4px;
+            font-size: 15px;
+        }
+
+        .zamhb-bacs-details {
+            margin: 0;
+            padding: 0 0 0 18px;
+            line-height: 1.7;
+
+            li {
+                word-break: break-word;
+            }
+        }
+    }
+
+    .zamhb-card--success {
+        border-color: var(--zamhb-primary-color);
+        background: var(--zamhb-secondary-color);
+
+        h2 {
+            color: var(--zamhb-primary-color);
+        }
+    }
+
+    .zamhb-thankyou-meta {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 0;
+
+        li {
+            padding: 4px 0;
+            font-size: 14px;
+        }
+    }
+
+    .zamhb-thankyou-actions {
+        margin: 20px 0 0;
+
+        .zamhb-btn-submit {
+            display: inline-block;
+            width: auto;
+            padding: 10px 15px;
+            text-decoration: none;
+        }
+    }
+}
+
+/* ============================================================
+ * Native Checkout — Customer Account area
+ * Reuses the same CSS variables and card styling as the
+ * checkout above so the two screens feel like one product.
+ * ============================================================ */
+
+.zamhb-account {
+    color: var(--zamhb-text-color);
+    padding: 40px 0;
+    font-family: var(--zamhb-body-font);
+
+    .zamhb-card {
+        background: #f1f5f9c7;
+        border: 1px solid #e5eaef;
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 1px 10px 2px rgb(217 217 217 / 22%);
+
+        h2 {
+            margin: 0 0 16px;
+            font-size: 20px;
+            font-weight: 600;
+            font-family: var(--zamhb-title-font);
+        }
+    }
+
+    /* ---- Login ------------------------------------------------ */
+    &--login .zamhb-account-login-box {
+        max-width: 420px;
+    }
+
+    .zamhb-account-login-intro {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0 0 16px;
+    }
+
+    #loginform label {
+    width: 150px;
+}
+
+    .zamhb-account-login-links {
+        margin-top: 14px;
+        font-size: 13px;
+
+        a {
+            color: var(--zamhb-primary-color);
+            text-decoration: underline;
+        }
+
+        .zamhb-sep {
+            color: #9ca3af;
+            margin: 0 6px;
+        }
+    }
+
+    /* ---- Layout ----------------------------------------------- */
+    .zamhb-account-layout {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 20px;
+        align-items: start;
+
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* ---- Sidebar nav ------------------------------------------ */
+    .zamhb-account-nav {
+        border: 1px solid #e5eaef;
+        border-radius: 8px;
+        padding: 16px;
+        box-shadow: 0 1px 10px 2px rgb(217 217 217 / 22%);
+        position: sticky;
+        top: 80px
+    }
+
+    .zamhb-account-user {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+        padding-bottom: 16px;
+        margin-bottom: 12px;
+        border-bottom: 1px dashed #e5e7eb;
+
+        img {
+            border-radius: 50%;
+        }
+    }
+
+    .zamhb-account-username {
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    .zamhb-account-menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            margin: 0 0 4px;
+        }
+    }
+
+    .zamhb-account-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 6px;
+        color: var(--zamhb-text-color);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: background 150ms, color 150ms;
+        text-decoration: none !important;
+        .dashicons {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+        }
+
+        &:hover,
+        &.is-active {
+            background: var(--zamhb-primary-color);
+            color: var(--zamhb-white-color);
+        }
+    }
+
+    /* ---- Content panels --------------------------------------- */
+    .zamhb-account-content {
+        min-width: 0; // allow tables to scroll inside the grid
+    }
+
+    .zamhb-account-panel {
+        border: 1px solid #e5eaef;
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 1px 10px 2px rgb(217 217 217 / 22%);
+    }
+
+    .zamhb-account-section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+
+        h2, h3 {
+            margin: 0;
+            font-family: var(--zamhb-title-font);
+        }
+
+        h2 { font-size: 20px; }
+        h3 { font-size: 16px; }
+
+        &--spaced {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px dashed #e5e7eb;
+        }
+    }
+
+    .zamhb-account-viewall {
+        font-size: 13px;
+        color: var(--zamhb-primary-color);
+        text-decoration: underline;
+    }
+
+    /* ---- Dashboard ------------------------------------------- */
+    .zamhb-account-welcome {
+        margin-bottom: 20px;
+
+        h2 {
+            margin: 0 0 6px;
+            font-size: 22px;
+            font-family: var(--zamhb-title-font);
+        }
+    }
+
+    .zamhb-account-welcome-meta {
+        margin: 0;
+        font-size: 14px;
+        color: #6b7280;
+
+        .zamhb-sep { margin: 0 6px; }
+    }
+
+    .zamhb-account-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 28px;
+
+        @media (max-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .zamhb-account-stat {
+        background: var(--zamhb-white-color);
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 18px 16px;
+        text-align: center;
+        border-top: 3px solid var(--zamhb-primary-color);
+
+        &--active   { border-top-color: var(--zamhb-success-color); }
+        &--upcoming { border-top-color: var(--zamhb-primary-color); }
+        &--cancelled{ border-top-color: var(--zamhb-danger-color); }
+    }
+
+    .zamhb-account-stat-value {
+        display: block;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .zamhb-account-stat-label {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    /* ---- Tables ----------------------------------------------- */
+    .zamhb-account-table-wrap {
+        overflow-x: auto;
+    }
+
+    .zamhb-account-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        thead th {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+    }
+
+    .zamhb-account-actions {
+        white-space: nowrap;
+    }
+
+    .zamhb-account-date-sep {
+        margin: 0 6px;
+        color: #9ca3af;
+    }
+
+    /* ---- Badges ----------------------------------------------- */
+    .zamhb-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 3px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.6;
+        background: #e5e7eb;
+        color: #374151;
+
+        &--processing,
+        &--completed { background: #dcfce7; color: #166534; }
+        &--pending,
+        &--on-hold,
+        &--deposit-payment { background: #fef9c3; color: #854d0e; }
+        &--cancelled,
+        &--failed,
+        &--refunded { background: #fee2e2; color: #991b1b; }
+    }
+
+    /* ---- Buttons ---------------------------------------------- */
+    .zamhb-btn-link {
+        background: none;
+        border: none;
+        border-radius: 3px;
+        padding: 3px 6px;
+        color: var(--zamhb-primary-color);
+        cursor: pointer;
+        font-size: 13px;
+        text-decoration: underline;
+
+        &:hover {
+            background: var(--zamhb-primary-color);
+            color: var(--zamhb-white-color);
+        }
+
+        &.zamhb-btn-danger {
+            color: var(--zamhb-danger-color);
+             &:hover {
+                background: var(--zamhb-danger-color);
+                color: var(--zamhb-white-color);
+            }
+        }
+    }
+
+    .zamhb-btn-secondary {
+        padding: 10px 16px;
+        border: 1px solid var(--zamhb-primary-color);
+        background: var(--zamhb-white-color);
+        color: var(--zamhb-primary-color);
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .zamhb-btn-submit {
+        padding: 11px 20px;
+        background: var(--zamhb-primary-color);
+        color: var(--zamhb-white-color);
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 150ms;
+
+        &:hover { background: var(--zamhb-territory-color); }
+        &:disabled { opacity: 0.6; cursor: wait; }
+
+        &.zamhb-btn-danger {
+            background: var(--zamhb-danger-color);
+            &:hover { filter: brightness(0.92); }
+        }
+    }
+
+    .zamhb-account-empty {
+        color: #6b7280;
+        font-size: 14px;
+        padding: 12px 0;
+    }
+
+    .zamhb-account-notice {
+        padding: 12px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        margin-bottom: 16px;
+
+        &[hidden] {
+            display: none;
+        }
+
+        &--success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        &--info {
+            background: #e0f2fe;
+            color: #075985;
+            border: 1px solid #bae6fd;
+        }
+    }
+
+    /* ---- Forms ------------------------------------------------ */
+    .zamhb-account-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+
+        @media (max-width: 600px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .zamhb-account-field {
+        margin-bottom: 14px;
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+            background: var(--zamhb-white-color);
+            box-sizing: border-box;
+
+            &:focus {
+                border-color: var(--zamhb-primary-color);
+                outline: 2px solid rgba(171, 137, 101, 0.15);
+            }
+        }
+    }
+
+    .zamhb-account-form-actions {
+        margin-top: 8px;
+    }
+
+    .zamhb-account-form-msg,
+    .zamhb-account-modal-msg {
+        font-size: 13px;
+        margin: 10px 0 0;
+
+        &.is-error { color: var(--zamhb-danger-color); }
+        &.is-success { color: var(--zamhb-success-color); }
+    }
+
+    /* ---- Booking detail (modal) ------------------------------- */
+    .zamhb-account-detail-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+
+        h3 { margin: 0; font-size: 18px; }
+    }
+
+    .zamhb-account-detail-title {
+        margin: 18px 0 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--zamhb-territory-color);
+    }
+
+    .zamhb-account-detail-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+
+        th {
+            text-align: left;
+            font-weight: 500;
+            color: #6b7280;
+            padding: 5px;
+            width: 40%;
+        }
+
+        td {
+            text-align: right;
+            padding: 5px;
+        }
+    }
+
+    .zamhb-account-detail-text {
+        font-size: 14px;
+        margin: 0;
+    }
+
+    /* ---- Cancellation form ------------------------------------ */
+    .zamhb-account-cancel {
+        h3 { margin: 0 0 8px; font-size: 18px; }
+    }
+
+    .zamhb-account-field-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        margin: 12px 0 6px;
+    }
+
+    .zamhb-account-select,
+    .zamhb-account-textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        font-size: 14px;
+        background: var(--zamhb-white-color);
+        box-sizing: border-box;
+        margin-bottom: 8px;
+    }
+
+    .zamhb-account-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 18px;
+    }
+}
+
+/* ---- Modal shell (kept outside .zamhb-account scroll context) -- */
+.zamhb-account-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &[hidden] { display: none; }
+
+    .zamhb-account-modal-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.55);
+    }
+
+    .zamhb-account-modal-dialog {
+        position: relative;
+        background: var(--zamhb-white-color);
+        border-radius: 10px;
+        padding: 24px;
+        width: 92%;
+        max-width: 520px;
+        max-height: 86vh;
+        overflow-y: auto;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .zamhb-account-modal-x {
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        background: none;
+        border: none;
+        font-size: 26px;
+        line-height: 1;
+        color: var(--zamhb-danger-color);
+        cursor: pointer;
+        box-shadow: none;
+    }
+
+    .zamhb-account-modal-loading {
+        text-align: center;
+        color: #6b7280;
+        padding: 20px 0;
+    }
+
+    /* ----- Multi-accommodation cart ----- */
+    .zamhb-cart-items-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+    }
+
+    .zamhb-add-more-btn {
+        display: inline-block;
+        padding: 8px 14px;
+        border: 1px solid var(--zamhb-text-color);
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        color: var(--zamhb-text-color);
+        white-space: nowrap;
+
+        &:hover {
+            background: var(--zamhb-text-color);
+            color: #fff;
+        }
+    }
+
+    .zamhb-cart-item {
+        background: #fff;
+        border: 1px solid #e5eaef;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .zamhb-cart-item-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .zamhb-cart-item-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        font-family: var(--zamhb-title-font);
+    }
+
+    .zamhb-cart-item-aside {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        white-space: nowrap;
+    }
+
+    .zamhb-cart-item-total {
+        font-weight: 700;
+    }
+
+    .zamhb-remove-item {
+        appearance: none;
+        border: none;
+        background: #f1f5f9;
+        color: var(--zamhb-danger-color);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: none;
+
+        &:hover {
+            background: #fee2e2;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+    }
+}
+
+body.zamhb-account-modal-open {
+    overflow: hidden;
+}
+
+.zamhb-pdf-invoice-download-btn {
+	display: inline-block;
+	margin: 8px 0;
+	padding: 8px 18px;
+	background: #212121;
+	color: #fff !important;
+	border-radius: 6px;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.zamhb-pdf-invoice-download-btn:hover,
+.zamhb-pdf-invoice-download-btn:focus {
+	background: #000;
+	color: #fff !important;
+}
+
+/* Thank-you page: keep the invoice button inline next to "View your bookings". */
+.zamhb-thankyou-actions .zamhb-pdf-invoice-download-btn {
+	display: inline-block;
+	margin: 0 0 0 8px;
+	vertical-align: middle;
+}
+
+@media (max-width: 600px) {
+	.zamhb-pdf-invoice-download-btn {
+		display: block;
+		text-align: center;
+	}
+
+	.zamhb-thankyou-actions .zamhb-pdf-invoice-download-btn {
+		display: inline-block;
+	}
+}

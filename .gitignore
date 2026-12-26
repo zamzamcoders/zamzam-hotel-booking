@@ -1,0 +1,18 @@
+#ignore .git
+.git
+
+#ignore .qodo
+.qodo
+
+# Ignore node_modules folder
+node_modules/
+
+# Ignore all zip file
+*.zip
+
+# include claude config
+.claude
+.claudeignore
+
+# markdown files
+*.md

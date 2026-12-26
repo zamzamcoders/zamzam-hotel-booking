@@ -1,0 +1,32 @@
+/* Rows stay in the form but out of sight until opened for editing. The open one
+   goes back to "table", the framework's own value — the title/fieldset columns
+   inside are percentage widths that need that cell context to line up. */
+.zamhb-rule-repeater .csf-repeater-wrapper > .csf-repeater-item { display: none; }
+.zamhb-rule-repeater .csf-repeater-wrapper > .csf-repeater-item.zamhb-editing { display: table; }
+.zamhb-rule-repeater .csf-repeater-helper { display: none; }
+.zamhb-rule-repeater .csf-repeater-wrapper { margin: 0; }
+.zamhb-rule-table { margin-bottom: 12px; }
+.zamhb-rule-table table { border-collapse: collapse; width: 100%; max-width: 760px; background: #fff; border: 1px solid #dcdcde; }
+.zamhb-rule-table th,
+.zamhb-rule-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #dcdcde; vertical-align: middle; }
+.zamhb-rule-table th { font-weight: 600; background: #f6f7f7; }
+.zamhb-rule-table tbody tr:last-child td { border-bottom: 0; }
+.zamhb-rule-table tr.zamhb-rule-open td { background: #f0f6fc; }
+.zamhb-rule-table .zamhb-rule-actions { width: 80px; white-space: nowrap; text-align: right; }
+.zamhb-rule-table .zamhb-rule-icon { cursor: pointer; padding: 6px 7px; margin-left: 2px; border: 0; border-radius: 3px; background: transparent; color: #8c8f94; font-size: 14px; line-height: 1; }
+.zamhb-rule-table .zamhb-rule-icon:hover { background: #f0f0f1; }
+.zamhb-rule-table .zamhb-rule-edit:hover { color: #2271b1; }
+.zamhb-rule-table .zamhb-rule-delete:hover { color: #b32d2e; }
+.zamhb-rule-table .zamhb-rule-icon:focus { outline: 2px solid #2271b1; outline-offset: -1px; }
+.zamhb-rule-table tr.zamhb-rule-open .zamhb-rule-edit { color: #2271b1; }
+.zamhb-rule-table .zamhb-rule-unset { color: #b32d2e; font-style: italic; }
+.zamhb-rule-table .zamhb-rule-empty { margin: 0 0 4px; }
+.zamhb-rule-conflicts { max-width: 760px; }
+.zamhb-rule-conflicts .notice { margin: 0 0 12px; }
+.zamhb-rule-conflicts ul { margin: 0 0 10px 22px; list-style: disc; }
+.zamhb-choices-clear { display: inline-block; margin-top: 8px; font-size: 12px; text-decoration: none; }
+/* Help marker, moved inline after the field title by moveHelp(). */
+.zamhb-rule-help { cursor: help; display: inline-block; padding: 0 0 0 5px; font-size: 13px; color: #8c8f94; }
+.zamhb-rule-help:hover { color: #2271b1; }
+.zamhb-rule-help .csf-help-text { display: none; }
+.zamhb-rule-tip { position: absolute; z-index: 100100; max-width: 340px; padding: 10px 12px; border-radius: 3px; background: #1d2327; color: #f0f0f1; font-size: 12px; line-height: 1.6; box-shadow: 0 2px 8px rgba( 0, 0, 0, .25 ); }

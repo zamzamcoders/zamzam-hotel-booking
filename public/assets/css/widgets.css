@@ -1,0 +1,2185 @@
+/* ==========================================================================
+   Zamzam Hotel Booking — Modern Widget Styles
+   ========================================================================== */
+
+:root {
+    --zamhb-w-surface: #ffffff;
+    --zamhb-w-bg-soft: #f8f7f5;
+    --zamhb-w-border: #e6e2dc;
+    --zamhb-w-text: #18181b;
+    --zamhb-w-muted: #6b7280;
+    --zamhb-w-accent: var(--zamhb-primary-color, #ab8965);
+    --zamhb-w-accent-dark: var(--zamhb-territory-color, #70533a);
+    --zamhb-w-radius: 14px;
+    --zamhb-w-radius-sm: 10px;
+    --zamhb-w-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    --zamhb-w-shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.11);
+}
+
+/* ==========================================================================
+   5. Accommodation Grid - World-Class Modern Cards
+   ========================================================================== */
+.zamhb-widget-grid .zamhb-modern-card,
+.zamhb-widget-slider .zamhb-modern-card {
+    background: var(--zamhb-w-surface);
+    border: 1px solid var(--zamhb-w-border);
+    border-radius: var(--zamhb-w-radius);
+    overflow: hidden;
+    box-shadow: var(--zamhb-w-shadow);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.zamhb-widget-grid .zamhb-modern-card:hover,
+.zamhb-widget-slider .zamhb-modern-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--zamhb-w-shadow-hover);
+    border-color: var(--zamhb-w-accent);
+}
+
+.zamhb-widget-grid .zamhb-modern-card .image-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--zamhb-w-bg-soft);
+}
+
+.zamhb-widget-slider .zamhb-modern-card .image-wrapper {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--zamhb-w-bg-soft);
+    border-radius: 0 !important;
+}
+
+.zamhb-widget-slider .zamhb-modern-card .image-wrapper img {
+    border-radius: 0 !important;
+}
+
+.zamhb-widget-grid .zamhb-modern-card .image-wrapper img,
+.zamhb-widget-slider .zamhb-modern-card .image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.zamhb-widget-grid .zamhb-modern-card:hover .image-wrapper img,
+.zamhb-widget-slider .zamhb-modern-card:hover .image-wrapper img {
+    transform: scale(1.05);
+}
+
+.zamhb-widget-grid .zamhb-modern-card .item-content,
+.zamhb-widget-slider .zamhb-modern-card .item-content {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.zamhb-widget-grid .zamhb-modern-card .p-title,
+.zamhb-widget-slider .zamhb-modern-card .p-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--zamhb-heading-color, #1e293b);
+    margin: 0 0 12px;
+    line-height: 1.3;
+}
+
+.zamhb-widget-grid .zamhb-modern-card .p-title a,
+.zamhb-widget-slider .zamhb-modern-card .p-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.zamhb-widget-grid .zamhb-modern-card .p-title a:hover,
+.zamhb-widget-slider .zamhb-modern-card .p-title a:hover {
+    color: var(--zamhb-w-accent);
+}
+
+.zamhb-widget-grid .zamhb-modern-card .desc,
+.zamhb-widget-slider .zamhb-modern-card .desc {
+    font-size: 14px;
+    color: var(--zamhb-w-muted, #64748b);
+    margin: 0 0 16px;
+    line-height: 1.5;
+    flex: 1;
+}
+
+.zamhb-widget-grid span.capacity,
+.zamhb-widget-slider .zamhb-modern-card span.capacity {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--zamhb-w-muted, #64748b);
+    margin: 0 0 12px;
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    border-radius: var(--zamhb-w-radius-sm, 10px);
+    padding: 4px 10px;
+}
+
+.zamhb-widget-slider .zamhb-modern-card .capacities {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.zamhb-widget-grid .zamhb-modern-card .pricing-info,
+.zamhb-widget-slider .zamhb-modern-card .pricing-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    margin-bottom: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--zamhb-w-border);
+}
+
+.zamhb-widget-grid .zamhb-modern-card .pricing-info .price-wrap,
+.zamhb-widget-slider .zamhb-modern-card .pricing-info .price-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.zamhb-widget-grid .zamhb-modern-card .pricing-info .label,
+.zamhb-widget-slider .zamhb-modern-card .pricing-info .label {
+    font-size: 12px;
+    color: var(--zamhb-w-muted, #64748b);
+    line-height: 1.2;
+}
+
+.zamhb-widget-grid .zamhb-modern-card .pricing-info .price,
+.zamhb-widget-slider .zamhb-modern-card .pricing-info .price {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--zamhb-heading-color, #1e293b);
+    line-height: 1.3;
+}
+
+.zamhb-widget-grid .zamhb-modern-card .details-btn,
+.zamhb-widget-slider .zamhb-modern-card .details-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    padding: 8px 16px;
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    border-radius: 10px;
+    background: #111827;
+    color: #ffffff;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.zamhb-widget-grid .zamhb-modern-card .details-btn:hover,
+.zamhb-widget-slider .zamhb-modern-card .details-btn:hover {
+    background: #000000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+}
+
+/* Best Seller badge */
+.zamhb-widget-grid .zamhb-modern-card .best-seller {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    z-index: 2;
+    background: var(--zamhb-danger-color, #dc2626);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   6. Room Slider - World-Class Modern Cards
+   ========================================================================== */
+
+/* Slider wrapper gets NO border - border lives on each card only */
+.zamhb-widget-slider .zamhb-slider-container,
+.zamhb-widget-slider .zamhb-slider-inner {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    position: relative;
+}
+
+/* Arrows: left & right edges of slider wrapper, vertically middle, OUTSIDE cards */
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+}
+
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--zamhb-w-text, #18181b);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 30;
+    cursor: pointer;
+    pointer-events: auto;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper .nav-btn:hover {
+    background: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+    border-color: var(--zamhb-w-accent, #ab8965);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper .nav-btn.swiper-button-prev {
+    left: 6px;
+}
+
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper .nav-btn.swiper-button-next {
+    right: 6px;
+}
+
+/* Pagination dots: center, below cards */
+.zamhb-widget-slider .zamhb-slider-pagination {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    margin: 16px 0 0;
+    z-index: 5;
+}
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+}
+
+/* --- Grid card hover, but NO hover lift on slider --- */
+.zamhb-widget-grid .grid-item:hover .item-inner,
+.zamhb-widget-slider .swiper-slide:hover .item-inner {
+    transform: none;
+    box-shadow: var(--zamhb-w-shadow);
+}
+
+/* --- Slider-specific: no transform lift on card hover --- */
+.zamhb-widget-slider .zamhb-modern-card:hover {
+    transform: none;
+    box-shadow: var(--zamhb-w-shadow);
+}
+
+/* --- Remove old legacy radius + hover that spills to slider --- */
+.zamhb-widget-grid .details-btn,
+.zamhb-widget-slider .details-btn {
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.zamhb-widget-grid .details-btn:hover,
+.zamhb-widget-slider .details-btn:hover {
+    transform: none;
+    background: #000000;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Capacity pills: grid style1 visible override already at lines 549-554 --- */
+.zamhb-widget-grid .capacities .capacity,
+.zamhb-widget-slider .capacities .capacity {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--zamhb-w-muted, #64748b);
+    margin: 0 0 12px;
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    border-radius: var(--zamhb-w-radius-sm, 10px);
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   7. Grid Style Variants (Style 2 & 3)
+   ========================================================================== */
+
+/* --- Style 2: Clean Minimal (no hover lift, subtle shadow) --- */
+.zamhb-widget-grid .zamhb-modern-card.zamhb-style-2 {
+    box-shadow: var(--zamhb-w-shadow);
+    border: 1px solid var(--zamhb-w-border);
+}
+
+.zamhb-widget-grid .zamhb-modern-card.zamhb-style-2:hover {
+    transform: none;
+    box-shadow: var(--zamhb-w-shadow-hover);
+    border-color: var(--zamhb-w-accent);
+}
+
+.zamhb-widget-grid .zamhb-modern-card.zamhb-style-2 .p-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+/* Style 2 image: slightly taller aspect ratio */
+.zamhb-widget-grid .zamhb-modern-card.zamhb-style-2 .image-wrapper {
+    aspect-ratio: 3 / 2;
+}
+
+/* --- Style 3: Best Seller / Featured (accent border, stronger presence) --- */
+.zamhb-widget-grid .zamhb-modern-card.zamhb-style-3 {
+    border: 2px solid var(--zamhb-w-accent);
+    box-shadow: 0 6px 24px rgba(171, 137, 101, 0.15);
+}
+
+.zamhb-widget-grid .zamhb-modern-card.zamhb-style-3:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(171, 137, 101, 0.25);
+    border-color: var(--zamhb-w-accent-dark);
+}
+
+.zamhb-widget-grid .zamhb-modern-card.zamhb-style-3 .p-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--zamhb-w-accent-dark);
+}
+
+.zamhb-widget-grid .zamhb-modern-card.zamhb-style-3 .details-btn {
+    background: var(--zamhb-w-accent);
+}
+
+.zamhb-widget-grid .zamhb-modern-card.zamhb-style-3 .details-btn:hover {
+    background: var(--zamhb-w-accent-dark);
+    box-shadow: 0 4px 12px rgba(171, 137, 101, 0.4);
+}
+
+.zamhb-widget-grid .zamhb-modern-card.zamhb-style-3 .price {
+    color: var(--zamhb-w-accent-dark);
+}
+/* ==========================================================================
+   8. Room Slider Navigation Buttons - Modern world-class style
+   ========================================================================== */
+.zamhb-widget-slider {
+    position: relative;
+    padding: 0 54px;
+}
+
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+}
+
+/* Slider wrapper gets NO border - border lives on each card only */
+.zamhb-widget-slider .zamhb-slider-container,
+.zamhb-widget-slider .zamhb-slider-inner {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    position: relative;
+}
+
+/* Arrows: left & right edges of slider wrapper, vertically middle, OUTSIDE cards */
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--zamhb-w-text, #18181b);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 30;
+    cursor: pointer;
+    pointer-events: auto;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper .nav-btn:hover {
+    background: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+    border-color: var(--zamhb-w-accent, #ab8965);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper .nav-btn.swiper-button-prev {
+    left: 6px;
+}
+
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper .nav-btn.swiper-button-next {
+    right: 6px;
+}
+
+/* Pagination dots: center, below cards */
+.zamhb-widget-slider .zamhb-slider-pagination {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    margin: 16px 0 0;
+    z-index: 5;
+}
+.zamhb-widget-slider .zamhb-slider-pagination .swiper-pagination {
+    position: static !important;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: auto !important;
+}
+
+/* Hide legacy scrollbar style */
+.zamhb-widget-slider .zamzam-room-slider-btn-wrapper .swiper-scrollbar {
+    display: none;
+}
+
+/* Nav buttons must never live inside cards */
+.zamhb-widget-slider .zamhb-modern-card .nav-btn {
+    display: none !important;
+}
+
+/* ==========================================================================
+   9. Accommodation Grid — Modern Card Design (Elementor Grid Widget)
+   ========================================================================== */
+.zamhb-widget-grid {
+    width: 100%;
+    max-width: 100%;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-cols-1 {
+    grid-template-columns: minmax(0, 1fr);
+}
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .zamhb-modern-card {
+    position: relative;
+    background: var(--zamhb-w-surface, #ffffff);
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .zamhb-modern-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.11);
+    border-color: var(--zamhb-w-accent, #ab8965);
+}
+
+/* Media Wrapper */
+.zamhb-widget-grid .zamhb-accomodation-grid .image-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .zamhb-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .zamhb-modern-card:hover .image-wrapper img {
+    transform: none;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-hover-zoom .zamhb-modern-card:hover .image-wrapper img {
+    transform: scale(1.06);
+}
+
+/* Badges on Image */
+.zamhb-widget-grid .zamhb-accomodation-grid .best-seller {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .zamhb-card-category {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--zamhb-w-text, #18181b);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .zamhb-card-capacity-badge {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(17, 24, 39, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Content Area */
+.zamhb-widget-grid .zamhb-accomodation-grid .item-content {
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .p-title {
+    margin: 0 0 10px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--zamhb-w-text, #18181b);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .p-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .p-title a:hover {
+    color: var(--zamhb-w-accent, #ab8965);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .desc {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--zamhb-w-muted, #6b7280);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Info Pills */
+.zamhb-widget-grid .zamhb-accomodation-grid .capacities {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .capacities .capacity {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    color: var(--zamhb-w-muted, #4b5563);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .capacities .capacity .info-icon {
+    font-size: 12px;
+    color: var(--zamhb-w-accent, #ab8965);
+    width: auto;
+    height: 13px;
+    object-fit: contain;
+}
+
+/* Full Feature List */
+.zamhb-widget-grid .zamhb-accomodation-grid .all-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    margin: 0 0 18px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--zamhb-w-border, #e6e2dc);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .all-features .feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: var(--zamhb-w-muted, #4b5563);
+    line-height: 1.3;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .all-features .feature .icon {
+    color: var(--zamhb-w-accent, #ab8965);
+    font-size: 13px;
+}
+
+/* Pricing Footer */
+.zamhb-widget-grid .zamhb-accomodation-grid .pricing-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--zamhb-w-border, #e6e2dc);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .pricing-info .price-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .pricing-info .label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--zamhb-w-muted, #6b7280);
+    line-height: 1.2;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .pricing-info .price {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--zamhb-w-text, #18181b);
+    line-height: 1.25;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .pricing-info .zamhb-periodicity,
+.zamhb-widget-grid .zamhb-accomodation-grid .pricing-info .price small {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--zamhb-w-muted, #6b7280);
+}
+
+/* Action Button */
+.zamhb-widget-grid .zamhb-accomodation-grid .details-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: #111827;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.22s ease,
+                box-shadow 0.22s ease,
+                transform 0.22s ease,
+                border-color 0.22s ease;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .details-btn:hover {
+    background: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(171, 137, 101, 0.28);
+    transform: translateY(-1px);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .details-btn .zamhb-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.22s ease;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .details-btn .zamhb-btn-icon svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid .details-btn:hover .zamhb-btn-icon {
+    transform: translateX(3px);
+}
+
+/* Style 2: Minimal Editorial */
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-2 .zamhb-modern-card {
+    background: #faf9f7;
+    border-color: #ece8e1;
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-2 .zamhb-modern-card:hover {
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    border-color: #d6cec2;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-2 .image-wrapper {
+    aspect-ratio: 3 / 2;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-2 .details-btn {
+    background: transparent;
+    color: var(--zamhb-w-text, #18181b);
+    border-color: var(--zamhb-w-text, #18181b);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-2 .details-btn:hover {
+    background: var(--zamhb-w-text, #18181b);
+    color: #ffffff;
+    border-color: var(--zamhb-w-text, #18181b);
+    box-shadow: 0 6px 14px rgba(17, 24, 39, 0.16);
+}
+
+/* Style 3: Featured Luxury */
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-3 .zamhb-modern-card {
+    border: 1.5px solid var(--zamhb-w-accent, #ab8965);
+    box-shadow: 0 10px 30px rgba(171, 137, 101, 0.12);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-3 .zamhb-modern-card:hover {
+    border-color: var(--zamhb-w-accent-dark, #70533a);
+    box-shadow: 0 20px 44px rgba(171, 137, 101, 0.22);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-3 .p-title {
+    color: var(--zamhb-w-accent-dark, #70533a);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-3 .pricing-info .price {
+    color: var(--zamhb-w-accent-dark, #70533a);
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-3 .details-btn {
+    background: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+}
+
+.zamhb-widget-grid .zamhb-accomodation-grid.zamhb-grid-style-3 .details-btn:hover {
+    background: var(--zamhb-w-accent-dark, #70533a);
+    box-shadow: 0 8px 18px rgba(112, 83, 58, 0.3);
+}
+
+/* Pagination */
+.zamhb-widget-grid .zamhb-grid-pagination {
+    margin-top: 36px;
+}
+
+.zamhb-widget-grid .zamhb-grid-pagination .page-numbers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.zamhb-widget-grid .zamhb-grid-pagination .page-numbers li > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    background: #ffffff;
+    color: var(--zamhb-w-text, #18181b);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.zamhb-widget-grid .zamhb-grid-pagination .page-numbers .current,
+.zamhb-widget-grid .zamhb-grid-pagination .page-numbers a:hover {
+    background: var(--zamhb-w-accent, #ab8965);
+    border-color: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+}
+
+/* Empty State */
+.zamhb-widget-grid .zamhb-grid-empty {
+    padding: 40px 24px;
+    text-align: center;
+    border: 1px dashed var(--zamhb-w-border, #e6e2dc);
+    border-radius: 16px;
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+    color: var(--zamhb-w-muted, #6b7280);
+    font-size: 15px;
+}
+
+/* Responsive Fallback */
+@media (max-width: 1024px) {
+    .zamhb-widget-grid .zamhb-accomodation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .zamhb-widget-grid .zamhb-accomodation-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .zamhb-widget-grid .zamhb-accomodation-grid .item-content {
+        padding: 18px 18px 20px;
+    }
+
+    .zamhb-widget-grid .zamhb-accomodation-grid .all-features {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ==========================================================================
+   10. Accommodation Slider — Unique Advanced Modern Design
+   ========================================================================== */
+.zamhb-room-slider-modern {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.zamhb-room-slider-modern .zamhb-s-stage {
+    position: relative;
+}
+
+.zamhb-room-slider-modern .swiper {
+    overflow: hidden;
+    padding: 8px 4px 16px;
+    margin: -8px -4px -16px;
+}
+
+.zamhb-room-slider-modern.zamhb-equal-height .swiper-slide {
+    height: auto;
+    display: flex;
+}
+
+.zamhb-room-slider-modern .zamhb-s-card {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--zamhb-w-surface, #ffffff);
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease;
+}
+
+.zamhb-room-slider-modern .zamhb-s-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.12);
+    border-color: var(--zamhb-w-accent, #ab8965);
+}
+
+/* Media */
+.zamhb-room-slider-modern .zamhb-s-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+}
+
+.zamhb-room-slider-modern .zamhb-s-media-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.zamhb-room-slider-modern .zamhb-s-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zamhb-room-slider-modern.zamhb-hover-zoom .zamhb-s-card:hover .zamhb-s-media img {
+    transform: scale(1.07);
+}
+
+/* Badges */
+.zamhb-room-slider-modern .zamhb-s-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.zamhb-room-slider-modern .zamhb-s-category {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--zamhb-w-text, #18181b);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+.zamhb-room-slider-modern .zamhb-s-capacity-badge {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(17, 24, 39, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Body */
+.zamhb-room-slider-modern .zamhb-s-body {
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.zamhb-room-slider-modern .zamhb-s-title {
+    margin: 0 0 10px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--zamhb-w-text, #18181b);
+}
+
+.zamhb-room-slider-modern .zamhb-s-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.zamhb-room-slider-modern .zamhb-s-title a:hover {
+    color: var(--zamhb-w-accent, #ab8965);
+}
+
+.zamhb-room-slider-modern .zamhb-s-desc {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--zamhb-w-muted, #6b7280);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Pills */
+.zamhb-room-slider-modern .zamhb-s-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+}
+
+.zamhb-room-slider-modern .zamhb-s-pills .capacity {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    color: var(--zamhb-w-muted, #4b5563);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.zamhb-room-slider-modern .zamhb-s-pills .info-icon {
+    font-size: 12px;
+    color: var(--zamhb-w-accent, #ab8965);
+    height: 13px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Full Feature List */
+.zamhb-room-slider-modern .zamhb-s-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    margin: 0 0 18px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--zamhb-w-border, #e6e2dc);
+}
+
+.zamhb-room-slider-modern .zamhb-s-features .feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: var(--zamhb-w-muted, #4b5563);
+}
+
+.zamhb-room-slider-modern .zamhb-s-features .icon {
+    color: var(--zamhb-w-accent, #ab8965);
+    font-size: 13px;
+}
+
+/* Footer */
+.zamhb-room-slider-modern .zamhb-s-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--zamhb-w-border, #e6e2dc);
+}
+
+.zamhb-room-slider-modern .zamhb-s-footer .price-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.zamhb-room-slider-modern .zamhb-s-footer .label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--zamhb-w-muted, #6b7280);
+    line-height: 1.2;
+}
+
+.zamhb-room-slider-modern .zamhb-s-footer .price {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--zamhb-w-text, #18181b);
+    line-height: 1.25;
+}
+
+.zamhb-room-slider-modern .zamhb-s-footer .zamhb-periodicity,
+.zamhb-room-slider-modern .zamhb-s-footer .price small {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--zamhb-w-muted, #6b7280);
+}
+
+/* Button */
+.zamhb-room-slider-modern .zamhb-s-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: #111827;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.22s ease,
+                box-shadow 0.22s ease,
+                transform 0.22s ease,
+                border-color 0.22s ease;
+}
+
+.zamhb-room-slider-modern .zamhb-s-btn:hover {
+    background: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(171, 137, 101, 0.3);
+    transform: translateY(-1px);
+}
+
+.zamhb-room-slider-modern .zamhb-s-btn .zamhb-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.22s ease;
+}
+
+.zamhb-room-slider-modern .zamhb-s-btn .zamhb-btn-icon svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+}
+
+.zamhb-room-slider-modern .zamhb-s-btn:hover .zamhb-btn-icon {
+    transform: translateX(3px);
+}
+
+/* Style 2: Minimal Editorial */
+.zamhb-room-slider-modern.zamhb-slider-style-style2 .zamhb-s-card {
+    background: #faf9f7;
+    border-color: #ece8e1;
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style2 .zamhb-s-card:hover {
+    background: #ffffff;
+    border-color: #d6cec2;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style2 .zamhb-s-btn {
+    background: transparent;
+    color: var(--zamhb-w-text, #18181b);
+    border-color: var(--zamhb-w-text, #18181b);
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style2 .zamhb-s-btn:hover {
+    background: var(--zamhb-w-text, #18181b);
+    color: #ffffff;
+    border-color: var(--zamhb-w-text, #18181b);
+}
+
+/* Style 3: Luxury Overlay (Cinematic Full-Bleed Card) */
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-card {
+    min-height: 420px;
+    border: none;
+    border-radius: 22px;
+    background: #0f172a;
+    box-shadow: 0 14px 38px rgba(15, 23, 42, 0.16);
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    height: 100%;
+    z-index: 1;
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-gradient {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        rgba(10, 14, 22, 0.92) 0%,
+        rgba(10, 14, 22, 0.56) 44%,
+        rgba(10, 14, 22, 0.08) 78%,
+        rgba(10, 14, 22, 0.22) 100%
+    );
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-capacity-badge {
+    display: none;
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-body {
+    position: relative;
+    z-index: 3;
+    margin-top: auto;
+    padding: 24px 24px 22px;
+    color: #ffffff;
+    pointer-events: none;
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-body a {
+    pointer-events: auto;
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-title {
+    color: #ffffff;
+    font-size: 21px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-title a:hover {
+    color: #f3dcc1;
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-desc {
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-pills .capacity {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.26);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f8fafc;
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-pills .info-icon {
+    color: #f3dcc1;
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-footer {
+    border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-footer .label,
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-footer .zamhb-periodicity,
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-footer .price small {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-footer .price {
+    color: #ffffff;
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-btn {
+    background: #ffffff;
+    color: #111827;
+}
+
+.zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-btn:hover {
+    background: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+}
+
+/* Navigation Arrows */
+.zamhb-room-slider-modern .zamhb-s-nav-btn {
+    position: static;
+    margin: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--zamhb-w-text, #18181b);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    transition: background-color 0.22s ease,
+                color 0.22s ease,
+                border-color 0.22s ease,
+                transform 0.22s ease,
+                box-shadow 0.22s ease;
+}
+
+.zamhb-room-slider-modern .zamhb-s-nav-btn::after {
+    content: none !important;
+    display: none !important;
+}
+
+.zamhb-room-slider-modern .zamhb-s-nav-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+.zamhb-room-slider-modern .zamhb-s-nav-btn:hover {
+    background: var(--zamhb-w-accent, #ab8965);
+    border-color: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+    transform: scale(1.06);
+    box-shadow: 0 10px 24px rgba(171, 137, 101, 0.34);
+}
+
+.zamhb-room-slider-modern .zamhb-s-nav-btn.swiper-button-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Arrow Layout: Sides */
+.zamhb-room-slider-modern.zamhb-nav-pos-sides .zamhb-s-nav {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.zamhb-room-slider-modern.zamhb-nav-pos-sides .zamhb-s-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: auto;
+}
+
+.zamhb-room-slider-modern.zamhb-nav-pos-sides .zamhb-s-nav-btn:hover {
+    transform: translateY(-50%) scale(1.06);
+}
+
+.zamhb-room-slider-modern.zamhb-nav-pos-sides .swiper-button-prev {
+    left: -18px;
+}
+
+.zamhb-room-slider-modern.zamhb-nav-pos-sides .swiper-button-next {
+    right: -18px;
+}
+
+/* Arrow Layout: Top Right */
+.zamhb-room-slider-modern .zamhb-s-topbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 18px;
+}
+
+.zamhb-room-slider-modern.zamhb-nav-pos-top-right .zamhb-s-nav,
+.zamhb-room-slider-modern.zamhb-nav-pos-bottom-center .zamhb-s-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Bottom Controls Row */
+.zamhb-room-slider-modern .zamhb-s-controls-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.zamhb-room-slider-modern .zamhb-s-pagination {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.zamhb-room-slider-modern .zamhb-s-pagination .swiper-pagination {
+    position: static !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto !important;
+}
+
+.zamhb-room-slider-modern .zamhb-s-pagination .swiper-pagination-bullet {
+    margin: 0 !important;
+    opacity: 1;
+    background: #d6d3cd;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dots Style: Expanding Pills */
+.zamhb-room-slider-modern.zamhb-dots-pills .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+}
+
+.zamhb-room-slider-modern.zamhb-dots-pills .swiper-pagination-bullet-active {
+    width: 30px;
+    background: var(--zamhb-w-accent, #ab8965);
+}
+
+/* Dots Style: Classic Dots */
+.zamhb-room-slider-modern.zamhb-dots-dots .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.zamhb-room-slider-modern.zamhb-dots-dots .swiper-pagination-bullet-active {
+    transform: scale(1.25);
+    background: var(--zamhb-w-accent, #ab8965);
+}
+
+/* Dots Style: Slim Bars */
+.zamhb-room-slider-modern.zamhb-dots-bars .swiper-pagination-bullet {
+    width: 24px;
+    height: 4px;
+    border-radius: 999px;
+}
+
+.zamhb-room-slider-modern.zamhb-dots-bars .swiper-pagination-bullet-active {
+    width: 42px;
+    background: var(--zamhb-w-accent, #ab8965);
+}
+
+/* Responsive tweaks for side arrows */
+@media (max-width: 1024px) {
+    .zamhb-room-slider-modern.zamhb-nav-pos-sides .swiper-button-prev {
+        left: 8px;
+    }
+
+    .zamhb-room-slider-modern.zamhb-nav-pos-sides .swiper-button-next {
+        right: 8px;
+    }
+}
+
+@media (max-width: 640px) {
+    .zamhb-room-slider-modern .zamhb-s-body {
+        padding: 18px 18px 20px;
+    }
+
+    .zamhb-room-slider-modern .zamhb-s-features {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .zamhb-room-slider-modern.zamhb-slider-style-style3 .zamhb-s-card {
+        min-height: 360px;
+    }
+}
+
+/* ==========================================================================
+   11. Availability Calendar — Modern Card, Header & Legend Styling
+   ========================================================================== */
+.zamhb-cal-modern {
+    width: 100%;
+    max-width: 100%;
+    background: var(--zamhb-w-surface, #ffffff);
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.zamhb-cal-modern.zamhb-cal-style-minimal {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 8px 0;
+}
+
+.zamhb-cal-modern.zamhb-cal-style-luxury {
+    border: 1.5px solid var(--zamhb-w-accent, #ab8965);
+    border-top-width: 4px;
+    background: linear-gradient(180deg, #fdfbf8 0%, #ffffff 32%);
+    box-shadow: 0 14px 38px rgba(171, 137, 101, 0.14);
+}
+
+/* Header */
+.zamhb-cal-modern .zamhb-cal-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--zamhb-w-border, #e6e2dc);
+}
+
+.zamhb-cal-modern .zamhb-cal-icon {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(171, 137, 101, 0.14);
+    color: var(--zamhb-w-accent-dark, #70533a);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.zamhb-cal-modern .zamhb-cal-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.zamhb-cal-modern .zamhb-cal-heading-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.zamhb-cal-modern .zamhb-cal-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--zamhb-w-text, #18181b);
+}
+
+.zamhb-cal-modern .zamhb-cal-subtitle {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--zamhb-w-muted, #6b7280);
+}
+
+/* Body & Embedded Daterangepicker Polish */
+.zamhb-cal-modern .zamhb-availability-calendars-area {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.zamhb-cal-modern .daterangepicker {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    font-family: inherit;
+    z-index: 1;
+}
+
+.zamhb-cal-modern .daterangepicker::before,
+.zamhb-cal-modern .daterangepicker::after {
+    display: none;
+}
+
+.zamhb-cal-modern .daterangepicker .drp-calendar {
+    max-width: none;
+    padding: 0 8px 8px;
+}
+
+.zamhb-cal-modern .daterangepicker .calendar-table {
+    border: none;
+    background: transparent;
+    padding: 0;
+}
+
+.zamhb-cal-modern .daterangepicker th.month {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--zamhb-w-text, #18181b);
+    padding: 8px 0 12px;
+}
+
+.zamhb-cal-modern .daterangepicker thead tr:last-child th {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--zamhb-w-muted, #6b7280);
+    padding-bottom: 10px;
+}
+
+.zamhb-cal-modern .daterangepicker td {
+    height: 38px;
+    min-width: 34px;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-radius: 10px;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.zamhb-cal-modern .daterangepicker td.available:hover {
+    background-color: rgba(171, 137, 101, 0.16);
+    color: var(--zamhb-w-accent-dark, #70533a);
+}
+
+.zamhb-cal-modern .daterangepicker td.in-range {
+    background-color: rgba(171, 137, 101, 0.14);
+    color: var(--zamhb-w-accent-dark, #70533a);
+    border-radius: 0;
+}
+
+.zamhb-cal-modern .daterangepicker td.active,
+.zamhb-cal-modern .daterangepicker td.active:hover {
+    background-color: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.zamhb-cal-modern .daterangepicker td.disabled,
+.zamhb-cal-modern .daterangepicker td.off {
+    color: #cbd5e1;
+}
+
+.zamhb-cal-modern .daterangepicker th.prev,
+.zamhb-cal-modern .daterangepicker th.next {
+    border-radius: 10px;
+    transition: background-color 0.18s ease;
+}
+
+.zamhb-cal-modern .daterangepicker th.prev:hover,
+.zamhb-cal-modern .daterangepicker th.next:hover {
+    background-color: var(--zamhb-w-bg-soft, #f8f7f5);
+}
+
+/* Legend */
+.zamhb-cal-modern .zamhb-cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--zamhb-w-border, #e6e2dc);
+}
+
+.zamhb-cal-modern .zamhb-cal-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--zamhb-w-muted, #4b5563);
+}
+
+.zamhb-cal-modern .zamhb-cal-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1.5px solid transparent;
+    box-sizing: border-box;
+}
+
+.zamhb-cal-modern .zamhb-dot-available {
+    background-color: #ffffff;
+    border-color: #94a3b8;
+}
+
+.zamhb-cal-modern .zamhb-dot-selected {
+    background-color: var(--zamhb-w-accent, #ab8965);
+    border-color: var(--zamhb-w-accent, #ab8965);
+}
+
+.zamhb-cal-modern .zamhb-dot-booked {
+    background-color: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+/* Footer Note */
+.zamhb-cal-modern .zamhb-cal-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+    color: var(--zamhb-w-muted, #6b7280);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.zamhb-cal-modern .zamhb-cal-note i {
+    color: var(--zamhb-w-accent, #ab8965);
+    flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+    .zamhb-cal-modern {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .zamhb-cal-modern .zamhb-cal-legend {
+        justify-content: flex-start;
+        gap: 12px;
+    }
+}
+
+/* ==========================================================================
+   12. Booking Form — Modern Card, Header, Inputs & Trust Strip
+   ========================================================================== */
+.zamhb-bf-modern {
+    width: 100%;
+    max-width: 100%;
+    background: var(--zamhb-w-surface, #ffffff);
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    box-sizing: border-box;
+}
+
+.zamhb-bf-modern.zamhb-bf-style-minimal {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 8px 0;
+}
+
+.zamhb-bf-modern.zamhb-bf-style-luxury {
+    border: 1.5px solid var(--zamhb-w-accent, #ab8965);
+    border-top-width: 4px;
+    background: linear-gradient(180deg, #fdfbf8 0%, #ffffff 30%);
+    box-shadow: 0 14px 38px rgba(171, 137, 101, 0.14);
+}
+
+.zamhb-bf-modern .zamhb-bf-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--zamhb-w-border, #e6e2dc);
+}
+
+.zamhb-bf-modern .zamhb-bf-icon {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(171, 137, 101, 0.14);
+    color: var(--zamhb-w-accent-dark, #70533a);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.zamhb-bf-modern .zamhb-bf-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.zamhb-bf-modern .zamhb-bf-title {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--zamhb-w-text, #18181b);
+}
+
+.zamhb-bf-modern .zamhb-bf-subtitle {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--zamhb-w-muted, #6b7280);
+}
+
+/* Strip duplicate nested card styling inside modern wrapper */
+.zamhb-bf-modern .zamhb-booking-form {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+.zamhb-bf-modern .zamhb-form-group {
+    margin-bottom: 16px;
+}
+
+.zamhb-bf-modern .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--zamhb-w-muted, #4b5563);
+    margin-bottom: 7px;
+}
+
+.zamhb-bf-modern .form-control {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14.5px;
+    color: var(--zamhb-w-text, #18181b);
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.zamhb-bf-modern .form-control:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--zamhb-w-accent, #ab8965);
+    box-shadow: 0 0 0 3px rgba(171, 137, 101, 0.16);
+}
+
+.zamhb-bf-modern .d-minus,
+.zamhb-bf-modern .d-plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+    color: var(--zamhb-w-text, #18181b);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.zamhb-bf-modern .d-minus:hover,
+.zamhb-bf-modern .d-plus:hover {
+    background: var(--zamhb-w-accent, #ab8965);
+    border-color: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+}
+
+.zamhb-bf-modern .service-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    background: #faf9f7;
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.zamhb-bf-modern .service-item:hover {
+    border-color: var(--zamhb-w-accent, #ab8965);
+    background: #ffffff;
+}
+
+.zamhb-bf-modern .price {
+    color: var(--zamhb-w-accent-dark, #70533a);
+    font-weight: 700;
+}
+
+.zamhb-bf-modern .zamhb-form-submit-btn {
+    width: 100%;
+    padding: 14px 24px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+.zamhb-bf-modern .zamhb-form-submit-btn:hover {
+    background: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(171, 137, 101, 0.3);
+    transform: translateY(-1px);
+}
+
+.zamhb-bf-modern.zamhb-bf-style-luxury .zamhb-form-submit-btn {
+    background: var(--zamhb-w-accent, #ab8965);
+}
+
+.zamhb-bf-modern.zamhb-bf-style-luxury .zamhb-form-submit-btn:hover {
+    background: var(--zamhb-w-accent-dark, #70533a);
+}
+
+/* Trust Strip */
+.zamhb-bf-modern .zamhb-bf-trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 18px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--zamhb-w-border, #e6e2dc);
+}
+
+.zamhb-bf-modern .zamhb-bf-trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--zamhb-w-muted, #6b7280);
+}
+
+.zamhb-bf-modern .zamhb-bf-trust-item i {
+    color: var(--zamhb-w-accent, #ab8965);
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   13. Search Form — Horizontal Modern Bar, Glass Bar & Vertical Card
+   ========================================================================== */
+.zamhb-sf-modern {
+    width: 100%;
+    max-width: 100%;
+    background: var(--zamhb-w-surface, #ffffff);
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    border-radius: 18px;
+    padding: 20px 24px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+    box-sizing: border-box;
+}
+
+.zamhb-sf-modern.zamhb-sf-style-glass {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.14);
+}
+
+.zamhb-sf-modern.zamhb-sf-style-vertical {
+    padding: 26px;
+    border-radius: 20px;
+}
+
+.zamhb-sf-modern .zamhb-sf-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.zamhb-sf-modern .zamhb-sf-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(171, 137, 101, 0.14);
+    color: var(--zamhb-w-accent-dark, #70533a);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.zamhb-sf-modern .zamhb-sf-icon svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+}
+
+.zamhb-sf-modern .zamhb-sf-title {
+    margin: 0 0 2px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--zamhb-w-text, #18181b);
+    line-height: 1.25;
+}
+
+.zamhb-sf-modern .zamhb-sf-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: var(--zamhb-w-muted, #6b7280);
+    line-height: 1.4;
+}
+
+.zamhb-sf-modern .zamhb-search-form-wrap,
+.zamhb-sf-modern .zamhb-search-form {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.zamhb-sf-modern form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.zamhb-sf-modern.zamhb-sf-style-vertical form {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.zamhb-sf-modern label,
+.zamhb-sf-modern .field-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--zamhb-w-muted, #4b5563);
+    margin-bottom: 6px;
+}
+
+.zamhb-sf-modern .form-control,
+.zamhb-sf-modern input:not([type="submit"]):not([type="button"]),
+.zamhb-sf-modern select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--zamhb-w-border, #e6e2dc);
+    background: var(--zamhb-w-bg-soft, #f8f7f5);
+    color: var(--zamhb-w-text, #18181b);
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.zamhb-sf-modern .form-control:focus,
+.zamhb-sf-modern input:focus,
+.zamhb-sf-modern select:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--zamhb-w-accent, #ab8965);
+    box-shadow: 0 0 0 3px rgba(171, 137, 101, 0.16);
+}
+
+.zamhb-sf-modern button[type="submit"],
+.zamhb-sf-modern input[type="submit"],
+.zamhb-sf-modern .zamhb-search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: #111827;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+.zamhb-sf-modern button[type="submit"]:hover,
+.zamhb-sf-modern input[type="submit"]:hover,
+.zamhb-sf-modern .zamhb-search-btn:hover {
+    background: var(--zamhb-w-accent, #ab8965);
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(171, 137, 101, 0.3);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .zamhb-bf-modern,
+    .zamhb-sf-modern {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .zamhb-sf-modern form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .zamhb-sf-modern button[type="submit"],
+    .zamhb-sf-modern input[type="submit"],
+    .zamhb-sf-modern .zamhb-search-btn {
+        width: 100%;
+    }
+}
